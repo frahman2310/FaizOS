@@ -66,9 +66,9 @@ For each module: the primary reading (short, from the source itself), the practi
 | Module | Stage (consensus) | Read (primary, then backup) | Practice | Module capstone |
 |---|---|---|---|---|
 | **M0 Consolidate** (1 week) | 3, 5, 6, 7, 13 done | none new | Recall step only, from the L1-L7 mistakes queue | none |
-| **M1 How LLMs work** | 2 | SD Phase 2 mod 2-3 (tokens, embeddings, sampling, economics); HF LLM Course ch.1; Karpathy "Deep Dive into LLMs" in 20-minute parts; Huyen ch.2 | SD lab Act 0 levels -8 to -5; Act 1 levels 1-4 | SD level 6 "The Cost Calculator" |
+| **M1 How LLMs work** | 2 | SD Phase 2 mod 2-3 (tokens, embeddings, sampling, economics); HF LLM Course ch.1; Karpathy "Deep Dive into LLMs" in 20-minute parts; Huyen ch.2 | SD lab tutorials 0.1, 0.2, 0.4 only, as new-case surfaces inside llm-03, llm-14 and llm-16 (tutorial 0.3 and level 1 are design-01's unseen briefs; levels 2 to 4 belong to later units) | none in the lab: level 6 "The Cost Calculator" is production-02's outside task and design-06's faded brief |
 | **M2 Prompting and structured output** | 4 | SD mod 3-4; Huyen ch.5; Anthropic prompt tutorial | SD levels 5, 8, 9 | SD level 9 "The Model Selector" |
-| **M3 Evaluation, deeper** | 5 | Huyen ch.3-4; SD mod 8 and 14; HF Cookbook `llm_judge`, `rag_evaluation` | practice types 4 and 1 on real outputs | SD level 35 "The Evaluator" |
+| **M3 Evaluation, deeper** | 5 | Huyen ch.3-4; HF Cookbook `llm_judge`, `rag_evaluation`; SD mod 8 and 14 only after evaluation class 2 has labelled RAG traces (they are metric-first; label first, `scaledojo-reconciliation.md` O4) | practice types 4 and 1 on real outputs | SD level 35 "The Evaluator" |
 | **M4 Advanced retrieval** | 8 | SD mod 5-8 (ingestion, chunking, vector DBs, hybrid, reranking, citations, conversational RAG); Huyen ch.6 (RAG) | SD levels 11-20; the FBR tax corpus in projects/search/lab as a find-the-fault and set-the-knobs source | SD level 20 "The RAG Evaluator", then the FBR tax assistant scored on the rubric |
 | **M5 Tools and MCP** | 9 | HF Agents Units 0-1; HF MCP Units 1-2; SD mod 9 | SD levels 10, 21, 22 | HF MCP Fundamentals certificate + SD level 21 |
 | **M6 Agent patterns, workflows before agents** | 10 | Anthropic "Building effective agents"; SD mod 10-12; HF Agents Unit 2.1 and 3; Ng Agentic AI (optional) | SD levels 23-30 | SD level 29 "The Agent Evaluator" |
@@ -78,7 +78,15 @@ For each module: the primary reading (short, from the source itself), the practi
 | **M10 Inference and cost at scale** | 14 | Huyen ch.9; SD mod 13; HF Cookbook serving recipes | SD levels 31-33 | SD level 33 "The Cache Layer" |
 | **M11 Fine-tuning as a decision** | 15 | Huyen ch.7-8; SD mod 14; HF LLM Course ch.11 (read only) | SD level 34 | SD level 34 "The Fine-Tuner" |
 | **M12 Final capstone** | all | SD Capstone module (7 chapters, a method for any GenAI design) | SD Act 5: level 47 "Trading Agent" (finance) or 41 "Enterprise RAG" | HF Agents GAIA test above 30% + a one-page design memo |
-| Optional | 16 | SD "Transformers under the hood" and "RL for LLMs"; Karpathy Zero to Hero (watch, not code) | none | none |
+| Optional | 16 | SD "Transformers under the hood" and "RL for LLMs" (not in the saved copy: fetch first); Karpathy Zero to Hero (watch, not code) | none | none |
+
+**Lab tutorials and levels are written 0.1 to 0.8 (the 8 tutorials; internal ids -8 to -1) and 1 to 50.** The
+weeks, units and levels above are the 2026-09-24 module view. Where they differ, the item-by-item content map
+`scaledojo-reconciliation.md` (sections 3 and 4, 2026-10-02) and the five structure files win: a lab level is
+never practised before the unit that uses it as an unseen brief (tutorial 0.3 and level 1 belong to design-01,
+levels 5, 8, 9 to design-02 to design-04, level 6 to production-02 and design-06); evaluation stays label-first
+(no SD metric chapter before the matching class has labelled traces); the basic guard and prompt injection come
+early (llm-13 and design-03, week 7), production-grade moderation stays with M8.
 
 **Where the experts disagree, and the pick made here:**
 - Evals early or late: early (Huyen, Husain, Ng). His path already did this.
@@ -97,11 +105,11 @@ plus capstones. HF estimates its Agents and MCP steps at 3 to 4 hours a week for
   - system design: ScaleDojo's worked-example chapters (HLD: URL shortener, chat, news feed, video, ad clicks; GenAI capstone: enterprise RAG, developer tools, search and tutoring, agents, AI OS; LLD: parking lot to chess), Hello Interview and ByteByteGo write-ups;
   - evaluation: Hamel Husain's field guide and the HF Cookbook eval recipes;
   - production: Google SRE worked numbers, CFA-format problems;
-  - code: CS50, Exercism and ScaleDojo's Forge chapters (Python from variables to decorators, 84 chapters);
-  - checks: ScaleDojo's quiz bank (every chapter has a quiz with the correct answer and an explanation) and its weak-vs-strong "interview signal" answers, which are ready-made contrast pairs.
+  - code: CS50, Exercism and ScaleDojo's Forge chapters (28 Python chapters of Forge's 84, chapters 4 to 31; the rest are mostly algorithm drill, not used), as Help-block surfaces only, never show material (`structures/code.md` section 4);
+  - checks: ScaleDojo's quiz bank (353 of 356 chapters have a quiz with the correct answer and an explanation; the three "How This Course Works" chapters have none; items seed `Two options` lines and cards, never scored evidence) and its weak-vs-strong "interview signal" answers, which are ready-made contrast pairs.
   All ScaleDojo material is saved for his personal study in `private/scaledojo/` (git-ignored, never published).
 - **Claude builds only the rungs the sources lack**: completion and faded versions of an expert example, variations with one number changed, first-step tests, and the scoring. Each generated item names the expert example it was cut from.
-- **ScaleDojo's labs are the practice ground for design** (drag, connect, stress-test, AI critique); GenAI lab levels unlock in order as he completes them.
+- **ScaleDojo's labs are the practice ground for design** (drag, connect, stress-test, AI critique). Each level is used once, by the unit the content map assigns it, out of ScaleDojo's order (Architect's Sandbox on): as a brief inside a unit, or as the outside task after the unit and its cold check pass, paper design first, canvas second, missions last (`scaledojo-reconciliation.md` sections 3 O6 and O11, and 4).
 - **FaizOS tracks** rung per skill, first-step results, the mistakes queue and capstone scores. The teaching rulebook is replaced by this map; only his stated preferences change it.
 
 ## Part 4 · Decisions only he can make

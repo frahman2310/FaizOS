@@ -45,6 +45,7 @@ No question to mark. If he asks about a word, answer from this message only (dic
 
 The smallest useful dict, and two ways to print from it:
 
+This program: one bank row as a dict, printed two ways.
 ```python
 row = {"account": "HBL-001", "balance": 5200}
 print(row["balance"])
@@ -86,6 +87,7 @@ Unscored. Like: the first print shows the value under one key; the last shows th
 
 Same shape, new numbers.
 
+This program: one value looked up in a bank row and given its own name.
 ```python
 row = {"account": "MCB-7", "balance": 900}
 b = row["balance"]
@@ -125,6 +127,7 @@ A **function** is a named piece of code you run by writing its name followed by 
 
 Here is a stand-in for an AI model (a few lines of Python that pretend to be the model, so it runs offline and costs nothing):
 
+This program: a stand-in model that hands back a dict, and one value read out of it.
 ```python
 def fake_model(prompt):
     return {"text": "Hello, Faiz", "input_tokens": 5, "output_tokens": 3}
@@ -164,6 +167,7 @@ Unscored. Like: because `return` hands back the whole dict and `=` keeps whateve
 
 **Try with me 2**
 
+This program: the stand-in model called with a question, and one count read out of its reply.
 ```python
 def fake_model(prompt):
     return {"text": "Your invoice is due Friday", "input_tokens": 9, "output_tokens": 6}
@@ -204,6 +208,7 @@ Wrong twice: stuck order, then Help: Try with me 2.
 
 A value can itself be a dict. This is called **nesting**. The stand-in in Show 2 kept its two counts at the top; real replies keep them in a dict nested under the key `usage`. The counts are **tokens**: the small pieces of text a model reads (input) and writes (output). Providers charge per token, so these are the numbers an AI bill is built from.
 
+This program: a reply with its counts nested under one key, printed one bracket at a time.
 ```python
 reply = {"text": "Islamabad", "usage": {"input_tokens": 14, "output_tokens": 4}}
 print(reply["usage"])
@@ -240,6 +245,7 @@ Unscored. Like: `4` sits inside the `usage` dict, so the first brackets open `us
 
 **Try with me 3**
 
+This program: a reply with nested counts, and the line that prints its text.
 ```python
 reply = {"text": "Karachi", "usage": {"input_tokens": 20, "output_tokens": 50}}
 print(reply["text"])
@@ -272,6 +278,7 @@ Wrong twice: stuck order, then Help: Try with me 3.
 
 A **list** is values in a row inside square brackets `[ ]`. Each item has a position counted from `0`, so `[0]` means "the first item". In a real Claude reply the text sits inside a list under the key `content`. This is the real shape (other companies use other key names). A dict can be written over several lines, one key per line; the comma after the last item changes nothing.
 
+This program: a reply in the real Claude shape, printed one step deeper each line.
 ```python
 reply = {
     "content": [{"type": "text", "text": "Gilgit"}],
@@ -314,6 +321,7 @@ Unscored. Like: `content` holds a list, and a list is opened by position, so `[0
 
 **Try with me 4**
 
+This program: a reply in the real Claude shape, and the line that prints why it stopped.
 ```python
 reply = {
     "content": [{"type": "text", "text": "Karachi"}],
@@ -352,6 +360,7 @@ Wrong twice: stuck order, then Help: Try with me 4.
 
 When code reads the wrong piece, one of two things happens, and from now on you will name which. Here is one of each on the same reply. Anything after `#` is a **comment**: Python ignores it. Here each comment holds the line's **aim**, what the line is meant to show.
 
+These programs: one reply, then three one-line programs with their aims, each run on it.
 ```python
 reply = {"content": [{"type": "text", "text": "Hyderabad"}], "stop_reason": "end_turn", "usage": {"input_tokens": 12, "output_tokens": 6}}
 ```
@@ -396,6 +405,7 @@ Unscored. Like: a crash tells you at once; a quietly wrong line runs and shows s
 
 A new reply and three lines. Label only this time.
 
+These programs: one reply, then three one-line programs to label.
 ```python
 reply = {"content": [{"type": "text", "text": "Sialkot"}], "stop_reason": "end_turn", "usage": {"input_tokens": 9, "output_tokens": 4}}
 ```
@@ -439,6 +449,7 @@ The three labels from Show 5:
 
 Each program is this reply line plus one `print` line. `# A` names the program; the comment on the print line is its aim.
 
+These programs: one reply, then one-line programs to label and fix.
 ```python
 reply = {"content": [{"type": "text", "text": "Lahore"}], "stop_reason": "end_turn", "usage": {"input_tokens": 8, "output_tokens": 2}}
 ```
@@ -497,6 +508,7 @@ Like: "... print the whole reply once, go one key at a time, and check whether I
 
 A second example, fully worked, on a new dict:
 
+This program: one value looked up in an order and named, then the whole order printed.
 ```python
 order = {"item": "chai", "qty": 3}
 n = order["qty"]
@@ -532,6 +544,7 @@ Like: `order["qty"]` looks up one key, so it hands back only the value under it 
 
 A second example, fully worked:
 
+This program: the stand-in model called once, and one count read out of what it returns.
 ```python
 def fake_model(prompt):
     return {"text": "Pay by card", "input_tokens": 7, "output_tokens": 4}
@@ -566,6 +579,7 @@ Like: `n = answer["input_tokens"]`: it looks up one key in the dict `answer` hol
 
 A second example, fully worked, one bracket at a time:
 
+This program: a reply with nested counts, printed one bracket at a time.
 ```python
 reply = {"text": "Multan", "usage": {"input_tokens": 11, "output_tokens": 3}}
 print(reply["usage"])
@@ -593,6 +607,7 @@ Like: `usage` first, then `input_tokens`: `reply["usage"]["input_tokens"]` (runs
 
 A second example, fully worked:
 
+This program: a reply in the real Claude shape, printed one step deeper each line.
 ```python
 reply = {
     "content": [{"type": "text", "text": "Mardan"}],
@@ -624,6 +639,7 @@ Like: the dict `{'type': 'text', 'text': 'Mardan'}`; it stops at the first item 
 
 Two lines on a new reply, each labelled with the two questions:
 
+These programs: one reply, then two one-line programs with their aims, each run on it.
 ```python
 reply = {"content": [{"type": "text", "text": "Bahawalpur"}], "stop_reason": "end_turn", "usage": {"input_tokens": 15, "output_tokens": 8}}
 print(reply["usage"])  # aim: the output token count
@@ -657,6 +673,7 @@ Like: whether the screen shows what the aim says (runs/code-01-help_try5_a.json,
 
 Three programs on a new reply, each labelled and fixed, worked in full:
 
+These programs: one reply, then three one-line programs with their aims, each run and fixed.
 ```python
 reply = {"content": [{"type": "text", "text": "Peshawar"}], "stop_reason": "end_turn", "usage": {"input_tokens": 10, "output_tokens": 5}}
 print(reply["input_tokens"])  # aim: the input token count
@@ -699,6 +716,7 @@ Like: it is the wrong number: the output count, not the input count the aim name
 
 A new reply. Same labels: crash (stops with an error), quietly wrong (runs, but misses the aim), fine (meets the aim). Each program is the reply line plus one `print` line; the comment is its aim.
 
+These programs: one reply, then one-line programs to label and fix.
 ```python
 reply = {"content": [{"type": "text", "text": "Rawalpindi"}], "stop_reason": "max_tokens", "usage": {"input_tokens": 16, "output_tokens": 30}}
 ```
@@ -742,6 +760,7 @@ Worked answer: A stops at the `usage` dict, two counts, when the aim is one: qui
 
 Another company's reply, with other key names. Here the text sits under `choices`, then position `0`, then `message`, then `content`; and `prompt_tokens` and `completion_tokens` are this company's names for the input and output counts. Labels: crash (stops with an error), quietly wrong (runs, but misses the aim), fine (meets the aim). Each program is the reply line plus one `print` line; the comment is its aim.
 
+These programs: another company's reply, then one-line programs to label and fix.
 ```python
 reply = {"choices": [{"message": {"role": "assistant", "content": "Quetta"}}], "usage": {"prompt_tokens": 12, "completion_tokens": 3}}
 ```

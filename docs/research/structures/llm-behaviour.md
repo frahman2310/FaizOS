@@ -78,9 +78,9 @@ is a **refutation of the wrong model with his own runs as the evidence**, and **
 | 2 | **How it works** (show: the worked demonstration) | Opens with the answer to the pre-question and a prepared line for each option. Then the mechanism in 3 to 5 lines, **quoted or closely adapted from a named expert source** (Karpathy, Huyen, Hugging Face, the saved ScaleDojo chapters), shown on the same real run with its numbers (a table; a sweep across one setting where there is one). One everyday picture in one sentence, plus where it breaks. Ends with one focused self-explanation question on the key line, answerable from what is on screen. | Under about 250 words of explanation. Nothing new that the checks do not need. The picture must not plant the category mistake ("a brain", "a search engine"). | Karpathy deep dive (explains, then shows); skill-methods C2 mechanism card; Kapur consolidation; self-explanation on the key step (method-effectiveness row 8) |
 | 3 | **Predict** (try) | A new input where the mechanism just taught gives a direction; all data he needs is in the message. He writes a direction, a rough number and a one-line reason. | Derivable from step 2, not a coin flip (C39). Unscored. Prepared Help block. | teaching-methods 1d; method-effectiveness row 15; Crouch 2004 |
 | 4 | **Run and compare** (show) | The real output at once. He says how far off he was and which part of step 2 explains the gap. The small-model line goes here, only if the result is a small-model effect. | Answer shown in this message, never later. | method-effectiveness row 15 ("answer shown at once"); recorded-output rule below |
-| 5 | **Wrong idea fixed** (try) | Refutation: the wrong idea, "this is wrong", his runs as evidence, the right idea in the words of step 2; then one decision priced at scale that he works out (not a read-back). | Only ideas taught in steps 2 to 4. Made-up scenario numbers on a line starting "Suppose". Prepared Help block. | Refutation texts (Tippett; Schroeder and Kucera g = 0.41); Posner (pay-off); T21 price at scale |
+| 5 | **Wrong idea fixed** (try) | Refutation: the wrong idea, "this is wrong", his runs as evidence, the right idea in the words of step 2; then one decision priced at scale that he works out (not a read-back). | Only ideas taught in steps 2 to 4. Made-up scenario numbers on a line starting "Suppose". The wrong idea may be a ScaleDojo interview pair's weak answer, paraphrased (never quoted at 15 words or more), when it states the wrong model this unit breaks. Prepared Help block. | Refutation texts (Tippett; Schroeder and Kucera g = 0.41); Posner (pay-off); T21 price at scale |
 | 6 | **Checks** (try) | 2 or 3 short questions in one message, same mechanism, new surfaces: a direction question (two options), a "why" in one line, a fix. | Every rule needed is in a step body above. About 80% first-try is the target (A9, A12). Prepared Help block. | Retrieval with feedback (method-effectiveness rows 1, 1b); B9; E12 |
-| 7 | **New case 1, 2, 3** (scored) | 2 or 3 transfer items, one per message, each on a different surface (a real failure or product situation): a one-line answer and a one-line reason, each marked. | The only scored steps in the session; mastery never rests on one item (review M3). Every answer rests on a show step body. Stuck order: his own earlier answer, the Key's prepared two options, the step's Help block (a second worked example on a new surface), then the Key's worked answer line by line. A part right after a hint gets half its marks. | Butler 2010 transfer; bar on transfer (section 5) |
+| 7 | **New case 1, 2, 3** (scored) | 2 or 3 transfer items, one per message, each on a different surface (a real failure or product situation): a one-line answer and a one-line reason, each marked. At least one uses the **"a colleague claims X" shape**: a teammate states a claim about the mechanism, he answers "right or wrong, and why", marked half on the verdict and half on the reason (llm-02's Roman Urdu price claim is the model). | The only scored steps in the session; mastery never rests on one item (review M3). Every answer rests on a show step body. Stuck order: his own earlier answer, the Key's prepared two options, the step's Help block (a second worked example on a new surface), then the Key's worked answer line by line. A part right after a hint gets half its marks. | Butler 2010 transfer; bar on transfer (section 5) |
 | 8 | **Close** (close) | "Next time I see X, I do Y." Goes into the recall queue. | Not scored. | INTEGRATED.md |
 | Retry | scored | After a miss, the Help blocks, then new-surface items of the same kinds: about 5 to 10 marked parts (may continue in `## Retry 2`), recorded as marks / total. | Only content from steps always sent (show and try bodies, never Help blocks or Keys). | Bloom and Guskey correctives |
 | Cold | scored | 7 days later, new surfaces of the same mechanism: about 5 to 10 marked parts (may continue in `## Cold 2`), recorded as marks / total. | Only content from steps always sent. | Mastery with a delayed recheck (method-effectiveness row 7) |
@@ -90,6 +90,16 @@ is a **refutation of the wrong model with his own runs as the evidence**, and **
 show step after Run and compare (llm-01 adds "One piece at a time"), so no show step lists more than 3 in its
 `New:` line. In the unit file, every `## Help:` block sits after the Close step, as in the other skills' units
 (the guard counts steps by their place in the file).
+
+**Optional show step "Compare with two engineers"** (`../curricula/scaledojo-method-reconciliation.md` 3c, 8c
+and the worked unit in its section 10). Used only when a ScaleDojo weak/strong pair exists on the mechanism this
+unit taught, and only right after a New case where he wrote his own answer first to the pair's prompt (the
+Key of that New case carries `Pair: <tag>` and `Writes first`; `learn/check_unit.py` blocks a strong answer shown
+before it). The step shows both answers paraphrased, as Engineer A and Engineer B; he names the weak answer's
+type (a hand-wave, accepting a flawed plan, a wrong mechanism, a naive fix) and marks which of the four moves
+his own answer had (mechanism, alternative, its cost or condition, a check), rewriting the missing one in one
+line. Only moves taught in this unit count; any number in the strong answer is checked against `facts.md` or a
+run first. Not scored; another New case may follow it.
 
 **No skipping (corrected 2026-09-25).** Every step is sent, in order; the guard (`hooks/teaching-guard.py`)
 blocks a skipped step, and steps 2 to 5 all state facts the checks, scored items and cards use. A right
@@ -150,6 +160,42 @@ model, post-training, hallucination, thinking tokens).
 | **1 Novice** (about 6 weeks) | Predict the direction of one change with the mechanism | Inventory 9/10 with correct reasons; 20 predict-then-run items at 80%+ right direction with a reason; 7-day cold recheck held | 1 to 5 |
 | **2 Competent** (about 6 weeks) | Explain a real failure from the mechanism and name the kind of fix | 3 of 4 unseen real failures explained correctly (tokenization, sampling, missing context, post-training habit) and fix type named | 6 to 9 |
 | **3 Proficient** (runs inside design units) | Choose prompt, RAG, tool or fine-tune with the mechanism as reason; predict where a model will fail before testing | Written choice for 2 new cases confirmed by a run (curriculum-design.md) | 10 and B4 to B8 |
+
+### Unit sequence for the first 8 weeks (from `../curricula/scaledojo-reconciliation.md` section 4a, 2026-10-02)
+
+Two units a week; weeks count sittings (7 to a week, `learn/engine.py`) and slide with mastery. G = ScaleDojo
+GenAI chapter, H = HLD chapter, in ScaleDojo's own order. A ScaleDojo chapter is a source for show steps and an
+optional read after the Close, never the lesson (INTEGRATED section 2 point 10); quiz items seed `Two options`
+lines, try questions and cards, never scored evidence.
+
+| Week | Unit | Mechanism | Concept | ScaleDojo sources | Other main source |
+|---|---|---|---|---|---|
+| 1 | llm-01 (built) | It predicts the next token; it does not look up | 1 | none (G3 optional after) | Karpathy deep dive |
+| 1 | llm-02 (built) | Tokens, not words; cost by tokens | 2 | G47 BPE section; G47 quiz as a distractor source | HF LLM course 2.4, Karpathy |
+| 2 | llm-03 | Temperature reshapes the odds; temperature 0 is not a guarantee | 3 | G51 temperature section and its temperature-0 caveat; tutorial 0.1 as a new-case surface, its "same output every time" line only as the wrong idea refuted | Huyen [1, 3] logits; Thinking Machines |
+| 2 | llm-04 | The model keeps nothing between calls | 4 | G49 opening; H12 as a Help surface (shared session store); tutorial 0.3 is reserved for design-01 | Anthropic context windows |
+| 3 | llm-05 | Output tokens cost more than input; history is re-billed every call | 5 | G47 last section; G52 baseline formula | `facts.md` (output 5x input on current Anthropic and OpenAI prices) |
+| 3 | llm-06 | Time to first token vs total time; streaming changes when, not how long | 5 | G53; H33 | measured runs with `demo.py` |
+| 4 | llm-07 | A long window is not read evenly (lost in the middle); bigger is not better | 4 | G62 lost-in-the-middle section; G47 window sizes only with `facts.md` dates | Lost in the Middle paper |
+| 4 | llm-08 | Top-p trims the tail; penalties fight repetition; repetition is not hallucination | 3 | G51 top-p and penalties; G51 pair as a new case | none |
+| 5 | llm-09 | Pretraining: what the weights can hold; knowledge cutoff | 6 | G10 (one line), G29 optional | Karpathy |
+| 5 | llm-10 | Post-training: assistant persona, sycophancy; fine-tuning does not reliably add facts | 7 | G28, G41, G9 optional | Karpathy, HF, Weng |
+| 6 | llm-11 | Hallucination: confidence is not correctness; a citation is not proof | 8 | G63; G12 thresholds | OpenAI logprobs cookbook, Kalai 2025 |
+| 6 | llm-12 | Thinking tokens: models need tokens to reason, and they are billed | 9 | G50 chain-of-thought section | Karpathy; `facts.md` |
+| 7 | llm-13 | Prompt injection: instructions and data share one channel | 10 | G54; G54 pair as a drill after the unit; tutorial 0.6 reserved for design-03 | Anthropic and OWASP guidance |
+| 7 | llm-14 | Prompt structure: system prompt, few-shot, chain of thought, and their failures | 10 | G50; tutorial 0.2 as a new-case surface | Anthropic prompt docs |
+| 8 | llm-15 | Tool calling: the model asks, the app acts | 10 | G56; G67 contract section; level 10 reserved for design C3 | Anthropic tool-use docs |
+| 8 | llm-16 | Embeddings: meaning as coordinates; cosine similarity | 10 | G48; G11; tutorial 0.4 as a new-case surface | HF course |
+
+Level 1 check (concept inventory items for concepts 1 to 5) after llm-08; level 2 check after llm-12.
+
+**Topics newly placed in this skill** (content map section 2b): streaming's mechanism (llm-06, week 3; its
+numbers follow in production-03, week 5); prompt injection (llm-13, week 7; the guard placement is design-03);
+prompt structure (llm-14, week 7; design-04's brief); tool calling (llm-15, week 8; then code T6 and design C3,
+weeks 11 to 16); embeddings and cosine similarity (llm-16, week 8, before any RAG work; feeds design C2,
+production's semantic cache and evaluation class 2). These four units open concept 10's bridge. Embeddings come
+late on purpose: they are needed only from RAG and semantic caching (content map section 3, O2). Concepts 7 and
+9 have no saved ScaleDojo source (its RL for LLMs module is not in the saved copy).
 
 ---
 

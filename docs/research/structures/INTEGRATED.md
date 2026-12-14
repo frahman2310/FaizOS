@@ -58,6 +58,16 @@ recall queue.
    "trial", and only when the 7-day cold score says so. How he is taught (a missing worked example, an unclear
    question, overload) is fixed at once: the freeze never protects a teaching gap (C49).
 
+10. **ScaleDojo in the frame** (C50; `docs/research/curricula/scaledojo-method-reconciliation.md` and the
+   content map `scaledojo-reconciliation.md`). A chapter is a source for show steps (quoted under 15 words or
+   closely adapted, numbers confirmed by a run or `facts.md`), never the lesson itself: its order (definition
+   first, up to 9 new ideas) is replaced by ours. A quiz item becomes a try question, a `Two options` partner
+   or a card, never scored evidence. A weak/strong pair is a worked example on first contact, then "write first,
+   then compare" (only taught moves count). A lab level is the outside transfer task after mastery, paper first.
+   Scaffolds from ScaleDojo's tutorials (picture, traced data flow, break-it item, pre-placed parts) are named
+   and dropped one per rung. Its "how to approach any X" procedures are the subgoal labels from the first worked
+   example. Recall runs in one-skill blocks for each skill's first 2 weeks, then mixed.
+
 ## 3. Mastery bars per skill
 
 Bars apply only to scored (independent) steps, the Retry item and the 7-day cold item, never to guided practice.
@@ -103,6 +113,10 @@ flashcards or more production drills, where spacing, not volume, is what helps.
 | **Total** | about 7 to 8 hours a week |
 
 ## 6. Where the evidence is weakest (these are trials, measured and adjustable after 8 weeks)
+
+- "Write first, then compare with a weak and a strong answer" outside design (LLM, production, evaluation
+  units): moderate classroom evidence, untested for one learner; measured by those units' cold scores (C50).
+- The design drill and the Saturday whole task run only once their session files exist in `learn/sessions/`.
 
 - The 40-minute design session length and the tutor-scored design rubric: no validity evidence yet; the cold
   ScaleDojo lab score acts as the outside check.

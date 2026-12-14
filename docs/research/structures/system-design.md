@@ -94,7 +94,7 @@ expert case).
 | Order | Step (Kind) | What he gets | Source of material |
 |---|---|---|---|
 | 1 | **Goal and the problem** (show) | the failure with its stake, the one earlier idea it rests on, what "done" means; one self-explanation check | the class's ScaleDojo chapter |
-| 2 | **Toolbox**, one step per decision point (show) | that decision's options, taught before any use: the problem first, the chapter's own toy example, one picture, and a table where every option has "wins on", "effect on the target number" and "what it loses" (C32, C35, B14); one or two short checks. The table stays available for the rest of the class | the matching ScaleDojo module (C1: modules 2 and 3; C2: 5 to 8; C3: 9 and 12; C4: 10 and 11) |
+| 2 | **Toolbox**, one step per decision point (show) | that decision's options, taught before any use: the problem first, the chapter's own toy example, one picture, and a table where every option has "wins on", "effect on the target number" and "what it loses" (C32, C35, B14); one or two short checks. The table stays available for the rest of the class | the matching ScaleDojo Phase 2 module (C1: modules 2, 3 and 4, but not module 4's chapter "What Is an Agent, Anyway?", which is C3; C2: 5 to 8; C3: 9 and 12; C4: 10 and 11) |
 | 3 | **Worked example**, one step per decision (show) | an expert case modelled aloud: the cues and what each means, the options, the dead end and why it was dropped, the pick and why, then a 3-line replay (cue, what it means, move); one self-explanation question | ScaleDojo chapter text and its interview-signal weak/strong pair; Anthropic and other full-text sources; private excerpt per unit |
 | 4 | **Guess the move**, one step per decision (try) | a parallel case (a real ScaleDojo lab brief where one exists), one decision per step, only decisions he has just seen worked; each step opens with the reveal of the previous one (expert cue and dropped option); feedback at once; a Help block (second worked example, new surface) for each | ScaleDojo lab level briefs and missions, never their simulation numbers (audit R2) |
 | 5 | **How the scored part works** (show) | the scoring lines in plain words, naming every part each scored Key marks, then his score prediction (K2, C39) | |
@@ -102,6 +102,21 @@ expert case).
 | 7 | **Decision note** (scored) | a fill-in frame: "We decided to ___, because ___ (a brief fact). It costs us ___." | |
 | 8 | **Close** (close) | "Next time I see X, I do Y", marked against the Key's expert rule before it enters recall (S12) | |
 | after | **Help**, **Retry**, **Cold** | a prepared second worked example per try and scored step; a Retry brief after a miss and a Cold brief at 7 days, each on a new surface with every decision of the unit and about 5 marked parts (section 5b) | |
+
+**Four named scaffolds, faded by rung** (from ScaleDojo's tutorial levels; INTEGRATED section 2 point 10;
+`../curricula/scaledojo-method-reconciliation.md` section 1 and 8c). Each is named in the step that carries it,
+so its removal is visible:
+1. **Picture**: one everyday picture of the pipeline, plus where the picture breaks (show step).
+2. **Traced data flow**: one request traced through each box with example values from the brief or a run
+   (show step).
+3. **Break-it label item**: a pipeline with one fault; he labels which symptom appears, with the labels
+   defined in the question (try step, never a simulation run in his head).
+4. **Pre-placed parts**: the pipeline given, his choices blank (the completion problem; ScaleDojo's
+   "ghost nodes").
+
+Fade: rungs 1 and 2 carry all four; from rung 3 the picture goes (traced flow, break-it item and pre-placed
+parts stay); rung 4 keeps the pre-placed pipeline and drops the traced flow and the break-it item; from rung 5
+only the brief remains.
 
 **Later rungs** (from `../gap-audit-system-design.md` section 5; move up only after 2 passes in a row, back one
 rung after two misses at a rung, `skill-methods.md` D2):
@@ -140,11 +155,11 @@ minutes for rungs 5 and 6; rungs 1 to 4 are sized by their steps, not a clock.
 
 | Class | Example brief | Worked cases for rungs 1 and 2 (2 each) | SD lab levels to design from the brief |
 |---|---|---|---|
-| **C1 Single-call feature** (prompt, model choice, token budget, streaming, basic guardrail) | SD level 1 QuickChat: $5 per 1,000 requests, 2,000 ms, 10K DAU x 5 messages, 800-token conversations, some at 15K, "never cut off" | Worked: the SD chapter "Conversation Memory & Context Windows" (toy window) and its interview-signal weak and strong pair; guess the move on the SD level 1 (QuickChat) and tutorial 0.3 (TalkTherapy) briefs (unit design-01). Rung 2 needs a second full-text expert case; never a case worked by the tutor from an outline-only file | 1, 4, 5, 6, 8, 9 |
-| **C2 RAG** | internal Q&A over 10k PDFs, p95 under 3 s | MyEngineeringPath RAG support chatbot (500 articles, p95 < 3 s, faithfulness > 0.90); TopGenAIJobs production RAG | 11 to 17, 19, 20 |
-| **C3 Tool-using workflow** | support desk with order lookup and refunds | SD "Enterprise RAG and Support Copilots" (support part: 50,000 tickets a day, 60% simple, 3 tiers); MyEngineeringPath code-review agent ($0.25 to $0.50 a review) | 21, 27, 28, 42 |
-| **C4 Agent with memory** | research or ops agent that plans and remembers | SD "Autonomous and Multi-Modal Agents"; Anthropic multi-agent research system (saved note) | 22 to 25, 29 |
-| **C5 Multi-tenant platform** (stretch, L3) | 50 departments, zero cross-tenant leakage | SD "Enterprise RAG" (2M documents, 10,000 concurrent users); SD "AI Operating Systems"; Huyen GenAI platform | 30, 41, 49 |
+| **C1 Single-call feature** (prompt, model choice, token budget, streaming, basic guardrail) | SD level 1 QuickChat: $5 per 1,000 requests, 2,000 ms, 10K DAU x 5 messages, 800-token conversations, some at 15K, "never cut off" | Worked: the SD chapter "Conversation Memory & Context Windows" (toy window) and its interview-signal weak and strong pair; guess the move on the SD level 1 (QuickChat) and tutorial 0.3 (TalkTherapy) briefs (unit design-01). Rung 2 needs a second full-text expert case; never a case worked by the tutor from an outline-only file | GenAI 1, 3, 4, 5, 6, 7, 8, 9 and tutorials 0.3, 0.6, 0.7 |
+| **C2 RAG** | internal Q&A over 10k PDFs, p95 under 3 s | MyEngineeringPath RAG support chatbot (500 articles, p95 < 3 s, faithfulness > 0.90); TopGenAIJobs production RAG | GenAI 11 to 17, 19, 20 and tutorials 0.5, 0.8; HLD lab 50 (Enterprise RAG Pipeline), 51 (High-Scale Vector Search Engine) |
+| **C3 Tool-using workflow** | support desk with order lookup and refunds | SD "Enterprise RAG and Support Copilots" (support part: 50,000 tickets a day, 60% simple, 3 tiers); MyEngineeringPath code-review agent ($0.25 to $0.50 a review) | GenAI 21, 27, 28, 42; HLD lab 92 (AI Content Moderation Pipeline) |
+| **C4 Agent with memory** | research or ops agent that plans and remembers | SD "Autonomous and Multi-Modal Agents"; Anthropic multi-agent research system (saved note) | GenAI 22 to 25, 29; HLD lab 54 (Autonomous AI Agent Platform) |
+| **C5 Multi-tenant platform** (stretch, L3) | 50 departments, zero cross-tenant leakage | SD "Enterprise RAG" (2M documents, 10,000 concurrent users); SD "AI Operating Systems"; Huyen GenAI platform | GenAI 30, 41, 49; HLD lab 52 (Enterprise AI Gateway) |
 Serving, gateway, cache, cost, observability and recovery (SD levels 31 to 40) are not a class of their own:
 they enter every class from C2 as the "twist" and as rubric lines, interleaved with `production.md`.
 Classes run in step with evaluation (C2 design needs retrieval metrics from evaluation class 2).
@@ -162,6 +177,14 @@ Classes run in step with evaluation (C2 design needs retrieval metrics from eval
    back one rung (Math Academy fail-twice rule, `skill-methods.md` D2).
 7. **Skip:** from rung 3, each unit opens with a 90-second first-step check (write only the first decision
    and its reason). Right twice in a row with a right reason: skip the next study rung (Kalyuga).
+8. **Subgoal labels from the first worked example** (corrected 2026-10-02, `../curricula/scaledojo-method-reconciliation.md`
+   8c): ScaleDojo's four-step GenAI procedure (chapter "How to Approach Any GenAI System Design") is given as
+   subgoal labels on every worked example from the first one in class C1 (and in every class after), not held
+   back to rung 5: **clarify**
+   (scale, latency and freshness, budget, how bad a wrong answer is), **name the capability** (generation,
+   retrieval, agency, multi-modality), **compose** the pipeline from known patterns, **cross-cutting concerns**
+   (safety, cost, resilience, observability, evaluation). Each step of each worked example carries its label;
+   the prompting to use them fades, the labels stay. Scoping as his own first act still waits for rung 5 (1b).
 
 ### 3c. Levels with observable milestones
 
@@ -170,6 +193,48 @@ Classes run in step with evaluation (C2 design needs retrieval metrics from eval
 | **L1 Novice** (C1 done) | In guess-the-move, matches the expert or an acceptable alternative at 60% or more of decision points; bill of materials within 20% of the expert's; names the top 3 characteristics the expert named, 2 of 3 |
 | **L2 Competent** (C2 and C3 done) | Designs a C2 or C3 brief alone to 70+, all brief numbers met; finds the hinge decision without being told; every decision has 2 to 3 options with a drawback; answers the twist correctly on 4 of 5 components |
 | **L3 Proficient** (C4 done, C5 started) | New domain cold at 80+; finds the planted flaw in 4 of 5 flawed designs; sorts 12 mixed briefs by governing principle (cost-driven routing, isolation, freshness, agency risk) with 10 right (Chi, Feltovich, Glaser: experts sort by principle); a ScaleDojo lab designed on paper passes on first build |
+
+### 3d. Unit sequence for the first weeks (from `../curricula/scaledojo-reconciliation.md` section 4c, 2026-10-02)
+
+Weeks count sittings as `learn/engine.py` does (7 sittings make a week); design runs 2 units a week from week 6
+and stays on the study rungs until he passes them, so the weeks slide with mastery (two units in a row at the
+bar, then cold at 7 days; a second miss moves to a parallel unit, which takes the next slot). G = ScaleDojo GenAI
+course chapter number in its own order, H = HLD. Every design unit, and any unit quoting ScaleDojo, stays
+git-ignored like design-01.
+
+| Week | Unit | Rung and decisions | ScaleDojo chapters (toolbox, worked example) | Lab: try; scored; outside task |
+|---|---|---|---|---|
+| 6 | design-01 (built) | C1 rung 1: what to do with a long chat; when to start summarising | G49 (toolbox, toy window), G47 context section; G49 pair as the worked dead end | try: level 1 QuickChat; scored: tutorial 0.3 TalkTherapy; outside: level 3 The Memory Vault |
+| 6 | design-02 | C1 rung 2: which model answers which request; routing and a fallback chain | G55 (three axes, routing, fallback), G52 lever 1; G55 pair ("fastest model for every request") as the dropped option | try: tutorial 0.7 BudgetBot (cost part); scored: "Suppose" briefs; outside: level 9 The Model Selector |
+| 7 | design-03 | C1 rung 2: streaming transport and a basic guardrail (where prompt-injection and PII checks sit) | G53 (SSE vs WebSockets, mid-stream failure), G54 (layered guards, injection, PII), H33; G39 optional | try: tutorial 0.6 HealthBot, tutorial 0.7 (streaming part); scored: "Suppose" briefs; outside: level 8 The Safety Net |
+| 7 | design-04 | C1 rung 3 completion (pipeline and numbers given; he writes the choices) | the G87 four-step frame as the shape of the worked pipeline (labels already met, 3b item 8); G50; H55 as the Help block for the numbers step | brief: level 5 The Prompt Architect; outside: level 4 The Temperature Dial |
+| 8 | design-05 | C1 rung 3 completion, second brief | G87; G47, G49, G52, G53, G54, G55 as the toolbox tables he keeps open | brief: level 1 QuickChat whole (numbers from the brief and `facts.md`, never its simulation lines); outside: level 7 The Stream Weaver |
+| 8 | design-06 | C1 rung 4 faded (pipeline given; he writes numbers and choices) | as design-05; G52 pair | brief: level 6 The Cost Calculator (seen after production-02, so faded, never an unseen scored brief); outside: the same brief on the canvas, first try |
+
+Drills (format 7, from week 6, once `learn/sessions/design-drill.md` exists): G49 and G47 pairs after design-01,
+G52 and G55 after design-02, G53 and G54 after design-03. Rubric anchors for rung 3 (5b) come from the same C1
+pairs plus the G88 pair. If design-01 or design-02 misses twice, the parallel unit uses tutorial 0.1 or 0.2 with a
+"Suppose" brief, and design-04 waits.
+
+**Later (estimates; a class moves on only at the bar).** design-07 to design-10 finish C1 (rung 4, rung 5
+twice, rung 6 on level 6 with one fact changed), weeks 9 to 10; week 9 is the first Saturday "lab from the
+brief" whole task (format 8). Then:
+
+| Topic newly placed in design | Units | Week |
+|---|---|---|
+| Model choice, tiered routing, fallback chains (the decision) | design-02 | 6 |
+| Streaming transport (SSE vs WebSockets, mid-stream failure) | design-03 | 7 |
+| Prompt injection and PII: where the guards go | design-03 | 7 |
+| Prompt structure as a brief (system prompt, few-shot, chain of thought) | design-04 | 7 |
+| RAG stages, class C2: chunks (G57, G58, tutorial 0.5, levels 11, 12); retrieval (G59 to G61, levels 2, 13 to 15); assembly and citations (G62, G63, levels 16, 17, tutorial 0.8); follow-ups and checks (G65, G66, levels 19, 20) | design-11 to design-14 | 9 to 12 (C2 starts after C1 passes; estimate) |
+| Tool calling as a design decision (class C3) | C3 units, after llm-15 and code T6 | 11 to 16 (estimate) |
+| Agents: planning, long-term memory, multi-agent, sandboxed code, human gates, error classes, orchestration (classes C3, C4) | design-21 to design-31 | 16 to 21 (estimate) |
+| The five AI levels in the HLD lab (50, 51, 52, 54, 92) as full-design briefs | C2 to C5 (3a) | 11 to 22 (estimate) |
+| Data residency (an FBR assistant that may need to keep data in Pakistan) | C5 | 24 or later |
+
+The plan's design order follows `INTEGRATED.md` section 4 and its decisions on where ScaleDojo's order and ours
+differ (content map section 3): worked decisions before his own scoping (O3), the generic HLD course not run
+first (O5), lab levels chosen per unit and used once as unseen briefs (O6), the basic guard early (O7).
 
 ---
 
@@ -183,7 +248,7 @@ Classes run in step with evaluation (C2 design needs retrieval metrics from eval
 | **4 ADR** | End of every session, 5 to 8 lines, Nygard fields; one record's consequences become the next record's context | "Tenant isolation at query time. Context: 50 departments, zero leakage. Decision: tenant_id filter inside the vector query. Consequences: + a wrong-department chunk is unreachable; − per-tenant index tuning is harder; − every new data source must carry tenant_id" (from the SD worked example) |
 | **5 Review a flawed design** | He gets someone else's design with one or two planted flaws; he runs the Well-Architected GenAI questions over it and lists high- and medium-risk issues and one fix each. Then the expert review. Only after 2 correct designs of that class (Große and Renkl) | SD interview signal (multi-agent chapter): a team wants to rebuild a single-agent support bot as five agents "for better answers". Checklist hits: GENCOST05 (agent workflow cost; Anthropic reports multi-agent systems use about 15x the tokens of chat, https://www.anthropic.com/engineering/multi-agent-research-system ), GENREL02 (communication between components), GENSEC05 (excessive agency) |
 | **6 Changed-fact variation** | An old brief, redone cold with one number changed; he first says what moves, then redesigns only that part | SD level 6, The Cost Calculator: the assistant costs $52K a month, the CEO wants $15K "without users noticing", 70% of queries are simple lookups. Twist: simple lookups are only 40% of traffic. Does routing still reach $15K, or is caching now the main lever? |
-| **7 Write first, then weak vs strong** (10-minute drill) | Prompt only; he writes 2 to 4 sentences; names the weak answer's type; marks which of the 4 moves (mechanism, consequence, alternative with cost, check) he had | SD pair on the Enterprise RAG chapter: a teammate wants to filter other departments' documents after retrieval "since it is simpler". Weak: "fine, they get filtered either way". Strong: post-retrieval filtering leaves the chunk reachable, one filter bug is a leak, query-time filtering makes it structurally unreachable |
+| **7 Write first, then weak vs strong** (10-minute drill) | Only on a chapter already taught in a unit, and every number in the strong answer checked against `facts.md` or a run before it is shown. Prompt only; he writes 2 to 4 sentences; names the weak answer's type; marks which of the 4 moves (mechanism, consequence, alternative with cost, check) he had | SD pair on the Enterprise RAG chapter: a teammate wants to filter other departments' documents after retrieval "since it is simpler". Weak: "fine, they get filtered either way". Strong: post-retrieval filtering leaves the chunk reachable, one filter bug is a leak, query-time filtering makes it structurally unreachable |
 | **8 ScaleDojo lab from the brief** | Sandbox on. He writes the design and numbers on paper from the case brief **before** opening the canvas; builds it; only then reads the missions as an after-check. A design passes at rubric 70 with every brief number met (INTEGRATED 3), even if a mission is unticked. ScaleDojo's AI review is a second opinion; where it conflicts with the expert source, the source wins | SD level 41, Enterprise RAG Platform (KnowledgeBase Corp: 2M documents, 50 departments, answers only from their own documents). Paper first, canvas second, missions third |
 | **9 Real case replay** (monthly) | He designs from a real team's constraints, then reads what they actually built and why (SRE "Wheel of Misfortune" idea applied to design) | Anthropic multi-agent research system (saved note): constraints and goal first; then their architecture, token cost and failure lessons |
 
@@ -314,5 +379,6 @@ the study rungs until he passes them (INTEGRATED 4): no full design is scheduled
   refused connection); Eckerdal's 38% and 2% are as reported by the follow-up paper.
 - Kleppmann's and Hohpe's teaching views come from their book pages and an article, not the full books.
 - The Cross review reports Fricke, Ahmed and Lloyd and Scott second-hand.
-- ScaleDojo levels 2 to 58 are locked in the saved copy except level 1 and the tutorials; briefs beyond the
-  summary line must be read in the app (Sandbox on).
+- The GenAI lab numbers its 8 tutorials 0.1 to 0.8 (internal ids -8 to -1) and its levels 1 to 50 (58 in
+  all). Levels 2 to 50 are locked in the saved copy; level 1 and the 8 tutorials are complete. Briefs beyond
+  the summary line must be read in the app (Sandbox on).

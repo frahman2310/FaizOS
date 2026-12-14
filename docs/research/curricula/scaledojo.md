@@ -12,14 +12,15 @@ AI critique of the design. Tracks: HLD (100 levels), LLD (80), API design (50), 
 tutorial levels), algorithms (76), AI Lab (72), SQL (50 cases).
 
 ## How the AI Engineering course works (scaledojo.dev/genai/learn/welcome/how-this-course-works)
-- Tiers → modules → chapters of 2 to 4 minutes' reading each; read in order.
+- Tiers → modules → chapters, read in order. The welcome chapter says 2 to 4 minutes each; the chapters' own
+  labels run 2 to 13 minutes, median 6 (46 of 356 at 4 minutes or less; counted in the saved copy 2026-10-02).
 - A chapter is passed by reading it or scoring 70%+ on its quiz; module completion gives XP.
 - Phase 1 has no lab work. In Phase 2 nearly every module ends with links into GenAI Lab levels.
 - Lessons are readable free without login (about 700-800 words, one short code block, a worked
   example with named data, an interactive demo). The quiz and "interview signal" are Pro only.
 
 ## The course, in order (scaledojo.dev/genai/learn)
-**Phase 1 · AI/ML foundations** (47 chapters): welcome (3) · what is intelligence (3) · how machines
+**Phase 1 · AI/ML foundations** (47 chapters on the site, 44 saved; the math module has 4 of its 7): welcome (3) · what is intelligence (3) · how machines
 learn: supervised, unsupervised, RL, self-supervised (4) · the math you actually need: vectors,
 probability, loss, optimisation without calculus, similarity/softmax/attention scores, norms, entropy
 and KL (7) · classical ML toolbox (6) · neural networks from first principles: perceptron to
@@ -28,7 +29,7 @@ pipeline, including train/validation/test splits (5) · evaluation and failure m
 recall, ROC-AUC, over/underfitting, bias-variance, regularisation (4) · ethics, safety, responsible AI
 (4) · bridge to generative AI (3).
 
-**Phase 2 · Generative AI and LLM engineering** (55 chapters):
+**Phase 2 · Generative AI and LLM engineering** (60 chapters by the module list below, 49 saved; modules 18 to 20 are not in the saved copy):
 1. Welcome (2)
 2. Tokens, embeddings and memory (3): tokenisation, embeddings, context windows
 3. Prompting and model behaviour (4): prompting, temperature and sampling, the economics of LLM calls, streaming and latency
@@ -52,7 +53,7 @@ recall, ROC-AUC, over/underfitting, bias-variance, regularisation (4) · ethics,
 
 ## The GenAI Systems Lab, in order (scaledojo.dev/genai)
 Each level is a named company with a constraint; you design the system on the canvas.
-- **Act 0, tutorial (−8 to −1):** LLM basics, system prompts, memory, embeddings, chunking, guardrails, cost, first RAG pipeline.
+- **Act 0, tutorials 0.1 to 0.8 (internal ids −8 to −1):** LLM basics, system prompts, memory, embeddings, chunking, guardrails, cost, first RAG pipeline.
 - **Act 1 (1-10):** tokens and cost, embeddings, context limits, temperature, prompt design, cost optimisation and tiered routing, streaming, safety net, model routing, first agent.
 - **Act 2 (11-20):** document ingestion (PDF, OCR), chunking, vector DB indexing (HNSW vs IVF), hybrid BM25+vector, reranking, context assembly, citations and hallucination detection, multimodal retrieval, conversational RAG, RAG evaluation.
 - **Act 3 (21-30):** tool design, ReAct, planning, agent memory, multi-agent, code execution, human-in-the-loop, error handling, agent evaluation, orchestration.
@@ -67,7 +68,7 @@ Each level is a named company with a constraint; you design the system on the ca
 
 ## Fit for Faiz
 - Design by dragging and judging, not coding: matches his stated way of working (C30, 09-12).
-- 2 to 4 minute chapters, one idea each: matches what worked (B5, B8) and the bootcamp's short rhythm.
+- Short chapters (median 6 minutes by their labels), though up to 9 new ideas each, so a unit takes one idea at a time from them.
 - Every level is a named company plus a constraint: the same frame he asked for in September.
 - Weakness: it is an interview-prep product, so depth varies and the AI feedback is a black box;
   Phase 1 has no practice. Lessons carry one Python block each, readable at his level.

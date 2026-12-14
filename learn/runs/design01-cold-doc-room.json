@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py design01-cold-doc-room '128000 - round(200000 / 4 * 1.3)' --note 'room left in a supposed 128,000-token window after the document on the newer tokenizer'",
+ "expression": "128000 - round(200000 / 4 * 1.3)",
+ "value": 63000,
+ "note": "room left in a supposed 128,000-token window after the document on the newer tokenizer",
+ "made": "2026-10-02T16:47:41"
+}

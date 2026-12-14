@@ -162,6 +162,18 @@ because a labeller who has drifted makes every later step wrong.
 Inside each class the nodes run in Hamel's fixed order: label → codebook → count → cheap check → judge →
 validate judge → measure a fix (curriculum-design.md edge E2 → E4 → E5 → E7).
 
+**Unit sequence and ScaleDojo placements** (`../curricula/scaledojo-reconciliation.md` sections 2a, 2b, 3 O4;
+2026-10-02). One evaluation unit a week from week 4 (weeks count sittings, 7 to a week, and slide with mastery):
+eval-01 (built, label against one rule) in week 4, eval-02 (agreement beyond chance, the accuracy trap) in week
+5, then one node a unit in the order above, to eval-08 (judge validation) in about week 11. ScaleDojo has no
+source for labelling, coding, kappa or count trees, so classes 1 to 3 keep the sources in this table. Its
+precision and recall chapter (GenAI 34) and held-out splits (GenAI 32) are toolbox material for eval-02 and
+eval-08, with the mapping named: our catch rate is recall on FAIL. ScaleDojo teaches evaluation metric-first
+and after building; here labelling comes first, so its metric chapters (GenAI 66 on RAG evaluation, 75 on agent
+evaluation, 81 on offline and online evaluation) are read only after the matching class has labelled traces:
+66 in class 2, 75 in class 3 and 4, 81 with the judge nodes. Its RAG and agent stages enter as the traces of
+classes 2 to 4, in step with design C2 (weeks 9 to 12, estimate) and C3 and C4 (weeks 16 to 21, estimate).
+
 ### 3b. Levels and milestones
 | Level | He can, observed | Threshold |
 |---|---|---|
@@ -211,6 +223,16 @@ seeing either answer.
 - **Example:** Cartwheel HW4 worked example. Reply "your refund of $47.50 has been processed" when the
   tool returned `queued_for_approval`: *unconfirmed_write*, fail. Same reply when the tool returned
   `refunded`: pass. Every codebook entry must carry one such pair.
+- **"What this number points at"** (added 2026-10-02, `../curricula/scaledojo-method-reconciliation.md` 8c). Only
+  once retrieval metrics are taught in class 2, after he has labelled RAG traces (never metric-first). He gets a
+  pattern of stage scores and names the stage it points at, with the reason; ScaleDojo's "reading the signals"
+  pattern (GenAI chapter "Evaluating RAG: Faithfulness & Relevance") supplies the cases, in our words: low
+  context recall points at ingestion or chunking (the needed text was never retrieved); low precision with fine
+  recall points at ranking or reranking (found but buried); low faithfulness with good retrieval points at
+  generation (the model went beyond its context); low relevance with high faithfulness points at the prompt
+  (accurate but off target). Contrasting pairs of score patterns that differ in one number are the try items;
+  a "colleague claims the retriever is broken" case is the scored shape. It trains his measured weak point,
+  what a number proves (E12 in `docs/learning-evidence.md`).
 
 ### 4d. Codebook building (open, then axial coding)
 He writes open codes on a batch, groups them, and writes each type in MacQueen's format. Then a

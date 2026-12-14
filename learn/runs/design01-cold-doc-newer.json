@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py design01-cold-doc-newer 'round(200000 / 4 * 1.3)' --note 'same document on Claude'\"'\"'s newer tokenizer, about 30% more tokens (facts.md Tokens)'",
+ "expression": "round(200000 / 4 * 1.3)",
+ "value": 65000,
+ "note": "same document on Claude's newer tokenizer, about 30% more tokens (facts.md Tokens)",
+ "made": "2026-10-02T16:47:41"
+}

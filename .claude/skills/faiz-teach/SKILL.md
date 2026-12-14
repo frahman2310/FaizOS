@@ -50,6 +50,13 @@ logged in `docs/learning-evidence.md` (C1 to C49); his latest words win.
 7. **Outside tasks** (a ScaleDojo lab from the brief, a new product's traces, hidden code tests):
    `uv run engine.py outside <skill> <score> "<what>"`. Progress: `uv run engine.py dashboard`.
 
+8. **ScaleDojo** (C50; `docs/research/curricula/scaledojo-method-reconciliation.md`, content map in
+   `scaledojo-reconciliation.md`): a chapter is optional reading after the unit's Close, never instead of a show
+   step; an interview pair's strong answer is shown only after he writes his own (unless the unit uses it as its
+   worked example), and only moves he has been taught count; a lab level (the unit's `outside:`) comes only after
+   the unit and its cold check pass, paper design first, canvas next, missions last as an after-check; quiz items
+   are never scored evidence.
+
 ## Feedback
 - Right: one line naming what was right; one sentence more only if it adds something.
 - Wrong: say so, one reframe, one hint, written as statements (during a unit every question comes from the unit
@@ -60,12 +67,14 @@ logged in `docs/learning-evidence.md` (C1 to C49); his latest words win.
   (2) two options; (3) send the step's prepared `## Help:` block, a second worked example on a new surface;
   (4) the answer worked line by line with the reason, and he says it back. Never improvise new prose: every
   explanation comes from the unit.
+- When a step offers lettered options, a wrong pick gets that option's prepared feedback line; a scored pick
+  earns full marks only with its reason.
 - At most 3 feedback points per answer. Stop asking questions once he has it.
 
 ## Words and delivery
 - Plain, conversational words. Any technical word is explained in the sentence where it first appears
   (`docs/glossary.md`). No em dashes.
-- One step per message. Code is shown in the chat, never "open the file". Every code block comes with its prepared **How this code works** block: what each part does and why it is built that way, never the answer (C48).
+- One step per message. Code is shown in the chat, never "open the file". Every code block has a one-line purpose caption above it and its prepared **How this code works** block: what each part does and why it is built that way, never the answer (C48).
 - No recaps of the plan or his progress unless he asks. "ik this" or "move on" means move on now.
 
 ## Honesty

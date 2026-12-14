@@ -42,6 +42,7 @@ No question to mark. If he asks about a word, answer from this message and code-
 
 **Show 1: a list that grows**
 
+This program: an empty list that grows by one record per append, then two checks on it.
 ```python
 log = []
 log.append({"amount": 500})
@@ -83,6 +84,7 @@ Unscored. Like: positions start at `0`, so `log[1]` is the second item, the seco
 
 **Try with me 1**
 
+This program: a list of sales built by appends, then checks on it.
 ```python
 sales = []
 sales.append({"item": "chai", "price": 60})
@@ -123,6 +125,7 @@ Wrong twice: stuck order, then Help: Try with me 1.
 
 **Show 2: a record built from a reply**
 
+This program: one record built from a reply and appended to a log.
 ```python
 reply = {"text": "Paid", "usage": {"input_tokens": 11, "output_tokens": 2}}
 record = {"text": reply["text"], "tokens_out": reply["usage"]["output_tokens"]}
@@ -162,6 +165,7 @@ Unscored. Like: the lookup goes past `usage` into `output_tokens`, so it hands b
 
 **Try with me 2**
 
+This program: one record built from a reply, appended to a log, then checks on it.
 ```python
 reply = {"text": "Due Friday", "usage": {"input_tokens": 15, "output_tokens": 3}}
 record = {"text": reply["text"], "tokens_in": reply["usage"]["input_tokens"]}
@@ -199,6 +203,7 @@ Wrong twice: stuck order, then Help: Try with me 2.
 
 **Show 3: the whole pattern in one function**
 
+This program: one function that calls the model, writes one record per call into the log, and hands back the text.
 ```python
 def fake_model(prompt):
     return {"text": "Done", "usage": {"input_tokens": 6, "output_tokens": 4}}
@@ -248,6 +253,7 @@ Unscored. Like: inside `ask`, `log` is the same list, not a copy, so each append
 
 A new function, `note`. Aim: each call writes one record (the question and its input count) into the log, and hands back the text. Everything except its body is fixed:
 
+This program: a new function with its body left out, called twice on one log.
 ```python
 def fake_model(prompt):
     return {"text": "Booked", "usage": {"input_tokens": 8, "output_tokens": 3}}
@@ -262,6 +268,7 @@ print(log)
 
 Its body lines are shuffled below, with one extra line that does not belong. They are shown without their indent (the spaces that mark a line as inside the function):
 
+These lines: the body of the function above, shuffled, plus one line that does not belong.
 ```python
 # P
 log.append(record)
@@ -296,6 +303,7 @@ Wrong twice: stuck order, then Help: Try with me 3.
 
 **Your turn (this one is marked)**
 
+This program: the same pattern on new names, called twice, with prints that check the log.
 ```python
 def fake_model(prompt):
     return {"text": "Filed", "usage": {"input_tokens": 9, "output_tokens": 2}}
@@ -321,6 +329,7 @@ print(log[1]["question"])
 
 Now two changed copies. In each, one line inside `ask` is different; everything else is as above. Labels as in the last unit: crash (stops with an error), quietly wrong (runs, but misses the aim), fine (meets the aim). Each changed line keeps the original line's aim.
 
+These lines: one changed line each, to put in place of the matching line inside the function above.
 ```python
 # B: the record line is now
 record = {"question": question, "tokens_in": reply["input_tokens"]}
@@ -362,6 +371,7 @@ Like: "... make the log once before any call, and each call builds one record fr
 
 **Help for Try with me 1: one more worked example**
 
+This program: a list of fees built by appends, then checks on it.
 ```python
 fees = []
 fees.append({"month": "Jan", "paid": 3000})
@@ -395,6 +405,7 @@ Like: twice: each `append` adds one item, even a near copy (runs/code-02-help_tr
 
 **Help for Try with me 2: one more worked example**
 
+This program: one record built from a reply, appended to a log, then one value read back.
 ```python
 reply = {"text": "Refund sent", "usage": {"input_tokens": 13, "output_tokens": 4}}
 record = {"text": reply["text"], "tokens_out": reply["usage"]["output_tokens"]}
@@ -423,6 +434,7 @@ Like: `done` is a list; `[0]` takes the record out of it, and only a dict has th
 
 The same job in the right order, on a new function, with the whole program:
 
+This program: the same pattern in the right order, on a new function, called once.
 ```python
 def fake_model(prompt):
     return {"text": "Sent", "usage": {"input_tokens": 7, "output_tokens": 2}}
@@ -458,6 +470,7 @@ Like: the record line looks inside `reply`, so `reply` must exist first (runs/co
 
 **Help for Your turn: one more worked example**
 
+This program: the same pattern on new names, called twice, with prints that check the log.
 ```python
 def fake_model(prompt):
     return {"text": "Checked", "usage": {"input_tokens": 5, "output_tokens": 1}}
@@ -498,6 +511,7 @@ Like: crash, `KeyError`: `output_tokens` is not a key of `reply`, it sits inside
 
 **Your turn again, on a new function (marked)**
 
+This program: the same pattern on new names, called three times, with prints that check the log.
 ```python
 def fake_model(prompt):
     return {"text": "Sent", "usage": {"input_tokens": 12, "output_tokens": 5}}
@@ -524,6 +538,7 @@ print(calls[0]["message"])
 
 Two changed copies; everything else is as above. Labels: crash (stops with an error), quietly wrong (runs, but misses the aim), fine (meets the aim).
 
+These lines: one changed line each, to put in place of the matching line inside the function above.
 ```python
 # B: the record line is now
 record = {"message": message, "tokens_out": reply["usage"]["output"]}
@@ -552,6 +567,7 @@ Worked answer: two calls before `print(calls)`, so it shows two records; the thi
 
 **A week later: one more function (marked)**
 
+This program: the same pattern on new names, called twice, with prints that check the log.
 ```python
 def fake_model(prompt):
     return {"text": "Approved", "usage": {"input_tokens": 20, "output_tokens": 1}}
@@ -578,6 +594,7 @@ print(history[0]["tokens_in"])
 
 Two changed copies; everything else is as above. Labels: crash (stops with an error), quietly wrong (runs, but misses the aim), fine (meets the aim).
 
+These lines: one changed line each, to put in place of the matching line inside the function above.
 ```python
 # B: the record line is now
 record = {"claim": claim, "tokens_in": reply["usage"]}  # aim: the input token count

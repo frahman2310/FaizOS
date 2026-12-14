@@ -162,6 +162,17 @@ Each class restarts at a worked example (4C/ID saw-tooth). Order follows the pre
 | T5 | Retrieval function | score, sort, keep top k, check hit | `projects/search/lab/lab.py` `top()`, `hit()` | sort direction, k off by one |
 | T6 | Agent loop | send, read tool request, run tool, append result, stop rule | Anthropic tool-use docs; local `ai-steering/willison-agentic-patterns/02` | missing stop rule, result not appended |
 
+**Unit sequence and ScaleDojo placements** (`../curricula/scaledojo-reconciliation.md` sections 2a, 2b, 4;
+2026-10-02; weeks count sittings and slide with mastery). Code runs 2 units a week from week 1: code-01 and code-02
+(T1, built) first. T2 units in weeks 3 to 4 teach which errors to retry and how long to wait (backoff with
+jitter, timeouts), with Forge's errors chapters as Help surfaces only; circuit breakers and idempotency keys
+come later in production-10 (week 12). T4 (code-13 to code-16, weeks 7 to 8) adds ScaleDojo's SQL lab: the last
+hint of each level is a full query, used as a worked example to trace, then the next level as a try. T5
+(retrieval) takes reciprocal rank fusion and top-k from the RAG stages, in step with design C2 (weeks 9 to 12,
+estimate). T6 (agent loop) follows llm-15 (tool calling, week 8), in weeks 11 to 16 (estimate). ScaleDojo has no
+source for T1, T3, T5 or T6 as patterns (it never reads a model reply, logs a call or scores an eval), so their
+worked examples stay as listed above.
+
 Placement: his bootcamp covered the parts of T1 to T3 (A9, 69 of 88), but after C49 he starts at L1 on T1
 (section 2); the first-step test on T2 and T3 is run once it is built.
 
@@ -184,6 +195,12 @@ All outputs below were produced by running the code on 2026-09-24.
 | Read a traceback | CS50P lecture 3 NameError after shrinking a `try` block | Read the last line first, then the line number above it |
 | Specify for an AI (prompt problem) | Only input and output shown: provider fails twice then succeeds → 3 attempts, 1 log row; provider always fails → 3 attempts, 1 failure row, `None` returned | His spec makes a fresh model's `call()` pass all 4 hidden tests in 2 prompts or fewer |
 | Review an AI diff | A diff that "fixes" a failing gate by raising `TOLERANCE` from 2 to 5 and deleting one case | Names the pitfall (test weakened, not code fixed; GitHub list), writes the test that fails on it |
+| Outside task: a Forge level with hidden tests (added 2026-10-02) | After a pattern's unit and its cold check pass, an unseen ScaleDojo Forge lab level in the matching concept, done cold; ScaleDojo's hidden tests judge it. Separately, the content map keeps Forge levels 23, 25 and 26 for L3, where the AI writes the code from his spec | Hidden tests pass; recorded with `engine.py outside code <score> "<level>" --unit <id>` |
+
+**Forge chapters are not show material for him** (`../curricula/scaledojo-method-reconciliation.md` 8c). Each
+carries 5 to 9 new ideas and runnable snippets with no traced run, against this file's limit of 3 new ideas per
+show step and trace-before-explain. They serve only as a second surface in a Help block or as optional reading
+after the Close.
 
 ---
 
@@ -201,7 +218,9 @@ All outputs below were produced by running the code on 2026-09-24.
 | Speed (recurrent skill) | Trace a 20-line function | 5 minutes or less by the end of L1 |
 
 A pattern is mastered when the class's rungs pass and a transfer item passes: an unseen Forge lab with
-hidden tests, or an Exercism exercise in the matching concept, done cold.
+hidden tests, or an Exercism exercise in the matching concept, done cold. For code L1 the outside task is a
+Forge level with hidden tests (section 4, last row), served by the engine through the unit's `outside:` header
+once the unit and its cold check pass.
 
 **Retention.** Daily reps: 3 items, 5 minutes, drawn from all mastered patterns, interleaved (never
 three of one pattern), spaced 1, 3, 7, 21 days. At least one per day targets E1 to E4 until each has 5

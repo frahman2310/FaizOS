@@ -119,6 +119,8 @@ of that class (gap-audit 4.4).
 - No timer and no speed grade in any unit (gap-audit 1.10; corrected 2026-09-25).
 - Stuck order: his own earlier number or the show step it uses; two options; the step's Help block; the answer
   worked line by line, which he says back.
+- Every code block has a one-line purpose caption above it (what this code is for), then the code, then its
+  **How this code works** block (SKILL.md, Words and delivery; `../curricula/scaledojo-method-reconciliation.md` 8c).
 
 **Every fourth production unit is a mock incident** (45 minutes, section 4e) instead, once classes C1 to C6 have
 each had their first-contact unit.
@@ -142,7 +144,7 @@ each had their first-contact unit.
 | **C1 One-formula cost** | P1 | cost per call from tokens and price; per user per month | anthropic-pricing, huyen-building-llm-applications |
 | **C2 Latency and capacity** | P2, P5 | latency = TTFT + TPOT x output tokens; GPUs to hold a model; throughput vs batch | databricks, kipply, hf-blog-optimizing, anyscale-numbers |
 | **C3 Error budget and burn rate** | P3, P6 | allowed errors; share of budget an outage spent; burn rate and page or not | sre-book-03, sre-workbook-02, sre-workbook-05, appendix-a |
-| **C4 Caching economics** | P4 | break-even hit rate; monthly saving; what breaks the prefix | anthropic-prompt-caching, openai-prompt-caching |
+| **C4 Caching economics** | P4 | two kinds, each unit names which: **provider prompt caching** (break-even hit rate; monthly saving; what breaks the prefix) and **response caches**, exact and semantic (cost per query including the embedding call and lookup a semantic cache pays on every query, hit or miss; the similarity threshold and the wrong-answer risk; time to live). Each item says which question it asks: a break-even (where the cache starts saving) or a target (a hit rate a team aims for, such as the HLD course's "above 90%") | anthropic-prompt-caching, openai-prompt-caching; ScaleDojo GenAI "Caching Strategies for LLM Responses" and HLD caching chapters for response caches (a hit is not free on a semantic cache) |
 | **C5 Signal or noise** | P6 | control limits on a daily rate; which Western Electric rule fires | Deming/SPC sources above, sre-book-06 |
 | **C6 Sensitivity and lever choice** | P7 | which input dominates; which lever, by how much, at what cost | openai-latency-optimization, sre-book-21/22 (retries, queues) |
 | **C7 Live dashboard drift** | P6, P7 | a number moves over days; decide signal, cause, lever, alert | all of the above, as a mock incident |
@@ -158,6 +160,39 @@ each had their first-contact unit.
 Support fades inside a class and resets at the next (4C/ID); the "what it means" step never fades until passed
 cold. Promotion is INTEGRATED's one mastery rule: the bar (90) on the scored steps of 2 units in a row, then the
 same bar cold at 7 days.
+
+### 3c. Unit sequence for the first weeks (from `../curricula/scaledojo-reconciliation.md` section 4b, 2026-10-02)
+
+One production unit a week from week 3 (weeks count sittings, 7 to a week, as `learn/engine.py` does; they slide
+with mastery). G = ScaleDojo GenAI chapter, H = HLD chapter, in ScaleDojo's own order. Every number comes from
+`facts.md` or a `calc.py` run, never from a lab simulation; a lab level is an outside task after the unit and its
+cold check pass, paper only.
+
+| Week | Unit | Class | ScaleDojo chapters | Outside task (lab level, paper only) | Quiz and weak/strong sources |
+|---|---|---|---|---|---|
+| 3 | production-01 (built) | C1 one-formula cost | G52's baseline formula agrees; not needed | tutorial 0.8's budget line ($5 per 1,000 questions): price one question from `facts.md` | G52 quiz as a distractor source |
+| 4 | production-02 | C1 second unit: cost per user, and the three levers (routing, caching, batch) | G52 (its opening case is the worked exhibit), G55 routing section | level 6 The Cost Calculator: does routing alone reach the target? | G52 pair ("cut cost by more than half") as the lever step's wrong turn |
+| 5 | production-03 | C2 latency: time to first token plus time per token, times output tokens | G53; tutorial 0.7 brief numbers (not its simulation) | level 7 The Stream Weaver, brief numbers only (8 to 15 s blank screen) | G53 quiz |
+| 6 | production-04 | C2 capacity: batching and requests a second (one capacity item; deep GPU arithmetic stays out, 8b) | G77; H10, H29 | level 31 The Serving Engine (5 requests a second on one A100) | G77 quiz |
+| 7 | production-05 | C3 error budget, burn rate, and provider failover (health-check latency budget) | H49 (43.8 min is the average-month figure, see the anchor card), H48, G86, H28 | level 40 The Disaster Recovery | H49 and G86 quiz; G86 pair |
+| 8 | production-06 | C4 caching economics: provider prompt cache and response caches (exact, semantic) | G79, G52 lever 2, H16 to H18 | level 33 The Cache Layer (40% of queries semantically identical) | G79 quiz; G79 pair |
+
+**Newly placed topics, and later units (estimates).**
+
+| Topic | Unit | Week |
+|---|---|---|
+| Model choice, tiered routing, fallback chains (the cost lever) | production-02 | 4 |
+| Streaming: time to first token vs total time | production-03 (numbers; the mechanism is llm-06) | 5 |
+| Serving capacity and continuous batching | production-04 | 6 |
+| Provider failover and the health-check latency budget, with the SLO and error budget | production-05 | 7 |
+| Response caching, exact and semantic: similarity threshold, invalidation, cost per query | production-06, next to provider prompt caching | 8 |
+| A/B tests: sample size first, significance, auto-rollback (class C5 "is it a signal?"; GenAI level 39) | production-08 | 10 |
+| Per-user and per-org budgets; graceful downgrade (class C6; level 37) | production-09 | 11 |
+| Reliability levers: retries, backoff with jitter, circuit breakers, idempotency keys, timeouts across a chain (class C6; level 32) | production-10 (code T2 units teach which errors to retry first, weeks 3 to 4) | 12 |
+
+HLD components enter where a class needs them (caching in production-06, circuit breakers in production-10),
+not as a generic course first (content map section 3, O5). The latency mechanism comes in LLM behaviour first
+(llm-06, week 3) and the numbers here in week 5 (O8).
 
 ---
 
@@ -228,6 +263,13 @@ Scored on 10 points: 2 per step, one for the number, one for the reason. Pass 9 
 Short answer first; two options only as the stuck-order hint (scores 0.5) (Adesope rule, method-effectiveness.md 1b).
 No pace targets (struck 2026-09-25).
 
+**The "a colleague claims X" shape** (a standard scored item; `../curricula/scaledojo-method-reconciliation.md`
+3d and 8c). A teammate states a number or a conclusion; he answers "right or wrong, and what did they work
+out?", marked half on the verdict and half on the reason. The model is production-01 Quick set 2 item 8 (a
+teammate says a cut "saves $0.0115 a call"; the figure is the cost after the cut, not the saving). It is
+ScaleDojo's commonest interview-pair prompt shape and trains his measured weak point, judging what a number
+proves (E11, E12). Each scored set of 10 carries at least one, counted among the meaning items.
+
 ---
 
 ## 5. Assessment, mastery and retention (rewritten 2026-09-25)
@@ -258,7 +300,8 @@ set), the 0 to 10 readiness score, and "twice, 7 days apart" (now: 2 units in a 
   model named): Anthropic's rule of thumb, about 0.75 words per token in English, for Sonnet 4.6 and earlier;
   Claude 4.7 and later (Sonnet 5) make about 30% more tokens for the same text; 2 bytes per parameter in 16-bit;
   output latency scales with output tokens, input barely; cache read 0.1x base on most models (0.05x on Opus
-  5.5, 0.025x on Fable 5.1), write 1.25x for 5 minutes and 2x for 1 hour; 99.9% = 43.2 min a month; 14.4x
+  5.5, 0.025x on Fable 5.1), write 1.25x for 5 minutes and 2x for 1 hour; 99.9% = 43.2 min per 30 days (0.001 x 30 x 1,440 min; 43.8 in
+  an average month of 365.25 / 12 = 30.44 days, the HLD course's figure; units state which basis); 14.4x
   burn = page.
 - One production item a week appears inside another skill's unit (a design's cost line, an eval's
   sample size), which is retrieval inside new work.

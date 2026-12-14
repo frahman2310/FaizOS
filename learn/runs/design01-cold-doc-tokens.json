@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py design01-cold-doc-tokens 'round(200000 / 4)' --note '200,000-character document at Anthropic'\"'\"'s rule of thumb, 4 characters a token (facts.md Tokens)'",
+ "expression": "round(200000 / 4)",
+ "value": 50000,
+ "note": "200,000-character document at Anthropic's rule of thumb, 4 characters a token (facts.md Tokens)",
+ "made": "2026-10-02T16:47:46"
+}
