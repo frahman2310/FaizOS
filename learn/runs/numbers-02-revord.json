@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-02-revord 'round(3955 / 903, 2)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round(3955 / 903, 2)",
+ "value": 4.38,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:06"
+}

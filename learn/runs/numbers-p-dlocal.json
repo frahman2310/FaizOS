@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-p-dlocal '6517 - 5918' --note 'business numbers week 1-2 / placement'",
+ "expression": "6517 - 5918",
+ "value": 599,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:09"
+}

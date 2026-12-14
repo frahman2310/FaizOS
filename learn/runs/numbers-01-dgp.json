@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-01-dgp 'round(136527 * 0.375) - round(124512 * 0.343)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round(136527 * 0.375) - round(124512 * 0.343)",
+ "value": 8490,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:03"
+}

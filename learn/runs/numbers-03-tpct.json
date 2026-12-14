@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-03-tpct 'round((8987914 / 9613) / (8972815 / 9290) * 100 - 100, 1)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round((8987914 / 9613) / (8972815 / 9290) * 100 - 100, 1)",
+ "value": -3.2,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:06"
+}

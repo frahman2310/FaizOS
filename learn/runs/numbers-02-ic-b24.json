@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-02-ic-b24 'round((883 - 252) / 8645 * 100, 2)' --note 'business numbers week 1-2 / placement; shown as 7.30'",
+ "expression": "round((883 - 252) / 8645 * 100, 2)",
+ "value": 7.3,
+ "note": "business numbers week 1-2 / placement; shown as 7.30",
+ "made": "2026-12-14T14:54:59"
+}

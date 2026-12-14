@@ -28,8 +28,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 UNITS = HERE / "units"
-SKILLS = ["code", "llm", "production", "evaluation", "design"]
-START_WEEK = {"code": 1, "llm": 1, "production": 3, "evaluation": 4, "design": 6}
+SKILLS = ["code", "llm", "production", "evaluation", "design", "numbers", "evidence", "reasoning", "judgement"]
+START_WEEK = {"code": 1, "llm": 1, "production": 3, "evaluation": 4, "design": 6,
+              "numbers": 2, "evidence": 5, "reasoning": 9, "judgement": 11}      # econ: INTEGRATED-ECON section 5
 RECALL_CAP = 20                     # about 10 minutes at about 30 seconds a card
 BACKLOG_PAUSE = 40                  # due backlog above this: new cards wait (llm-behaviour.md cap rule)
 FLOOR_GAP = 20                      # floor = bar minus 20 points
@@ -43,11 +44,17 @@ def passes(skill, s, scored, floor=None):
         return s["kappa"] >= 0.70 and s.get("missed_fail", 1) == 0 and s.get("traces", 0) >= 24
     if skill == "design" and "rubric" in s:
         return s["rubric"] >= 70 and s.get("numbers_met", 0) >= 1
+    if skill == "numbers" and s.get("setup_error", 0):          # INTEGRATED-ECON 4: no set-up error
+        return False
+    if skill == "evidence" and s.get("swap", 0):                # INTEGRATED-ECON 4: no fact/guess swap
+        return False
     vals = [s[k] for k in scored if k in s]
     return bool(vals) and len(vals) == len(scored) and sum(vals) / len(vals) * 100 >= BAR[skill]
 
 
-BAR = {"code": 90, "llm": 90, "production": 90, "evaluation": 80, "design": 70}    # percent of scored steps
+BAR = {"code": 90, "llm": 90, "production": 90, "evaluation": 80, "design": 70,    # percent of scored steps
+       "numbers": 91, "evidence": 91,          # 11 of 12 (91.7%) pooled; plus no set-up error / no fact-guess swap
+       "reasoning": 100, "judgement": 100}     # every sign and the end direction; every required element
 
 
 # ---------- storage ----------
@@ -77,6 +84,7 @@ def meta(path):
     return {"id": m.get("id", path.stem), "skill": path.parent.name, "level": int(m.get("level", "1")),
             "scored": [x.strip() for x in m.get("scored", "").split(",") if x.strip()],
             "parallel_of": m.get("parallel_of", "").strip(), "path": path,
+            "outside": m.get("outside", "").strip(),
             "floor": {k.strip(): float(v) for k, v in re.findall(r"([^,=]+)=([\d.]+)", m.get("floor", ""))}}
 
 
@@ -121,9 +129,14 @@ def current_slot():
 def plan(wd, w):
     """(units by skill, other sessions) for slot wd (0-6, the INTEGRATED 5 week order), week w."""
     on = lambda s: w >= START_WEEK[s]
-    units = {0: ["evaluation"], 1: ["code", "llm"], 2: ["design"], 3: ["code"], 4: ["production"], 5: ["design"], 6: []}[wd]
+    units = {0: ["evaluation", "numbers"], 1: ["code", "llm", "evidence"], 2: ["design", "reasoning"], 3: ["code"],
+             4: ["production"], 5: ["design"], 6: []}[wd]          # econ: Mon BN, Tue RE, Wed ER (INTEGRATED-ECON 5)
     if w <= 8 and wd == 3:
         units = units + ["llm"]                       # two LLM units a week up to and including week 8
+    if wd == 6 and w == START_WEEK["numbers"] + 1:
+        units = units + ["numbers"]                   # econ week 2: a second BN unit (INTEGRATED-ECON 7, minimum two weeks)
+    if wd == 6 and w % 2:
+        units = units + ["judgement"]                 # a CJ case on alternate Sundays (INTEGRATED-ECON 5)
     units = [s for s in units if on(s)]
     other = []
     if on("evaluation") and wd in (0, 3, 6):
@@ -133,10 +146,16 @@ def plan(wd, w):
     if wd == 5 and w >= 8:
         other.append("whole task: " + ["evaluation analysis", "ScaleDojo design lab from the brief",
                                        "production mock incident", "code: steer the AI on the FBR tax assistant"][(w - 8) % 4])
+    if on("evidence") and wd == 4:
+        other.append("evidence rapid round (8 min)")
+    if on("numbers") and wd == 6 and w > START_WEEK["numbers"]:
+        other.append("econ AI-off set (15 min): the weekly cold measure, pen and plain calculator")
     for s in SKILLS:
-        if w == START_WEEK[s] and wd == 0 and s in ("evaluation", "production"):
+        if w == START_WEEK[s] and wd == 0 and s in ("evaluation", "production", "numbers"):
             other.append(f"{s} placement check before the first unit")
-    other = [o for o in other if (HERE / "sessions" / (re.sub(r"\W+", "-", o.split(" (")[0].split(":")[0]).strip("-") + ".md")).exists()]
+    ready = lambda o: (HERE / "sessions" / (re.sub(r"\W+", "-", o.split(" (")[0].split(":")[0]).strip("-") + ".md")).exists() \
+        or ("placement" in o and any((UNITS / o.split()[0] / "placement").glob("*.md")))     # econ placement sets live by their skill
+    other = [o for o in other if ready(o)]
     return units, other                       # a session is listed only once its material is prepared (review finding)
 
 
@@ -211,7 +230,10 @@ def due_cards(limit=RECALL_CAP):
     for cid in due:
         by_skill.setdefault(q[cid]["skill"], {}).setdefault(cid.rsplit(".", 1)[0], []).append(cid)
     lanes = [[cid for grp in zip_longest_units(units) for cid in grp] for units in by_skill.values()]
-    mixed = [cid for group in zip_longest(*lanes) for cid in group if cid]
+    if week_no() <= 2:                        # block first, mix later (Rohrer; audit M6; ScaleDojo order, C50)
+        mixed = [cid for lane in lanes for cid in lane]
+    else:
+        mixed = [cid for group in zip_longest(*lanes) for cid in group if cid]
     return mixed[:limit], len(due)
 
 
@@ -273,6 +295,15 @@ def cmd_today(a):
             path, note = None, f"{meta(path)['id']} fails learn/check_unit.py; fix it before teaching"
         print(f"Unit {s}: " + (meta(path)["id"] + "  (file: " + str(path.relative_to(HERE)) + "; never show him the name)"
                                 + (f"  {note}" if note else "") if path else f"none ({note})"))
+    done_out = {r.get("for_unit") for r in results if r["kind"] == "outside" and not str(r["unit"]).startswith("drill ")}
+    for sk in SKILLS:                         # ScaleDojo lab after mastery: paper first, missions last (C50)
+        for p in unit_files(sk):
+            m = meta(p)
+            ok = [r for r in results if r["unit"] == m["id"] and r["passed"]]
+            if m["outside"] and m["id"] not in done_out and {"cold"} <= {r["kind"] for r in ok} and \
+                    any(r["kind"] in ("session", "retry") for r in ok):
+                print(f"Outside task ready for {m['id']}: ScaleDojo {m['outside']} (paper design first from the brief, "
+                      f"then the canvas, missions last); record: outside {sk} <score> \"{m['outside']}\" --unit {m['id']}")
     cursor = DATA / "cursor.json"             # the guard's step cursor: a new unit starts clean
     if cursor.exists():
         cur = json.loads(cursor.read_text())
@@ -345,7 +376,7 @@ def cmd_done(a):
     for kv in a.step:
         k, _, v = kv.partition("=")
         v = float(v)
-        if not 0 <= v <= 1 and k not in ("kappa", "rubric", "traces", "missed_fail", "numbers_met"):
+        if not 0 <= v <= 1 and k not in ("kappa", "rubric", "traces", "missed_fail", "numbers_met", "setup_error", "swap"):
             fail(f"step value must be 0 to 1: {kv}")
         steps[k.strip()] = v
     if a.cold:
@@ -420,7 +451,7 @@ def cmd_outside(a):
         fail("skill must be one of " + ", ".join(SKILLS) + " and score 0 to 100")
     results = load("results.json", [])
     results.append({"date": str(dt.date.today()), "skill": a.skill, "unit": a.what, "kind": "outside",
-                    "score": a.score, "predicted": None, "passed": a.score >= BAR[a.skill]})
+                    "for_unit": a.unit, "score": a.score, "predicted": None, "passed": a.score >= BAR[a.skill]})
     save("results.json", results)
     print(f"Outside task recorded for {a.skill}: {a.score}.")
 
@@ -433,7 +464,7 @@ def cmd_dashboard(a):
         rs = [r for r in results if r["skill"] == s]
         sess = sessions(results, s)
         cold = [r for r in rs if r["kind"] == "cold"]
-        outside = [r for r in rs if r["kind"] == "outside"]
+        outside = [r for r in rs if r["kind"] == "outside" and not str(r["unit"]).startswith("drill ")]   # drills are practice
         recent = sess[-3:]
         main = round(sum(r["score"] for r in recent) / len(recent)) if recent else None
         c = round(sum(r["score"] for r in cold[-3:]) / len(cold[-3:])) if cold else None
@@ -475,6 +506,7 @@ if __name__ == "__main__":
     p = sub.add_parser("close"); p.add_argument("unit"); p.add_argument("line")
     p = sub.add_parser("tries"); p.add_argument("unit"); p.add_argument("right", type=int); p.add_argument("total", type=int)
     p = sub.add_parser("outside"); p.add_argument("skill"); p.add_argument("score", type=int); p.add_argument("what")
+    p.add_argument("--unit", default=None)
     sub.add_parser("dashboard")
     a = ap.parse_args()
     globals()[f"cmd_{a.cmd}"](a)

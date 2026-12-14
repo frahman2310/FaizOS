@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-02-dtake-r 'round(19.24 - 13.32, 2)' --note 'business numbers week 1-2 / placement; gap from the rounded rows'",
+ "expression": "round(19.24 - 13.32, 2)",
+ "value": 5.92,
+ "note": "business numbers week 1-2 / placement; gap from the rounded rows",
+ "made": "2026-12-14T14:54:45"
+}

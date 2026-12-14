@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-02-mobbw '8204 - 2203' --note 'business numbers week 1-2 / placement'",
+ "expression": "8204 - 2203",
+ "value": 6001,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:05"
+}

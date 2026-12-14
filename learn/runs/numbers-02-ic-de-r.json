@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-02-ic-de-r 'round(3.08 - 2.91, 2)' --note 'business numbers week 1-2 / placement; gap from the rounded rows'",
+ "expression": "round(3.08 - 2.91, 2)",
+ "value": 0.17,
+ "note": "business numbers week 1-2 / placement; gap from the rounded rows",
+ "made": "2026-12-14T14:54:59"
+}

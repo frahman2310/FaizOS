@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-p-pbt '133749 + 32185' --note 'business numbers week 1-2 / placement'",
+ "expression": "133749 + 32185",
+ "value": 165934,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:08"
+}

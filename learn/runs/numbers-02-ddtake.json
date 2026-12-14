@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-02-ddtake 'round(3955 / 29683 * 100, 2)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round(3955 / 29683 * 100, 2)",
+ "value": 13.32,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:04"
+}

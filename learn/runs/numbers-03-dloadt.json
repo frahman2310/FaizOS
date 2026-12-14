@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-03-dloadt 'round(2822198 / 9613 - 3366184 / 9290, 1)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round(2822198 / 9613 - 3366184 / 9290, 1)",
+ "value": -68.8,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:08"
+}

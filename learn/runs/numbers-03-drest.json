@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-03-drest '(8987914 - 4372239 - 2822198) - (8972815 - 4104919 - 3366184)' --note 'business numbers week 1-2 / placement'",
+ "expression": "(8987914 - 4372239 - 2822198) - (8972815 - 4104919 - 3366184)",
+ "value": 291765,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:07"
+}

@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-01-lev 'round(26.5 / 9.6, 1)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round(26.5 / 9.6, 1)",
+ "value": 2.8,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:02"
+}

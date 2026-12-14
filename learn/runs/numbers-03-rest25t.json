@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-03-rest25t 'round((8972815 - 4104919 - 3366184) / 9290, 1)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round((8972815 - 4104919 - 3366184) / 9290, 1)",
+ "value": 161.6,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:08"
+}

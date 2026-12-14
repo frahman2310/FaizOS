@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-p-dcem '7755 - 7163' --note 'business numbers week 1-2 / placement'",
+ "expression": "7755 - 7163",
+ "value": 592,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:09"
+}

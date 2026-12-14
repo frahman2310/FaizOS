@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-01-cos26 '136527 - round(136527 * 0.375)' --note 'business numbers week 1-2 / placement'",
+ "expression": "136527 - round(136527 * 0.375)",
+ "value": 85329,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:03"
+}

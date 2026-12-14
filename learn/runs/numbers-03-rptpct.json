@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-03-rptpct 'round((136527 / 9613) / (124512 / 9290) * 100 - 100, 1)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round((136527 / 9613) / (124512 / 9290) * 100 - 100, 1)",
+ "value": 6.0,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:07"
+}

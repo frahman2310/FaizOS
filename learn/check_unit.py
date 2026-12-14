@@ -13,15 +13,27 @@ Unit format v3 (docs/research/structures/INTEGRATED.md section 2.3; the six audi
 - '## Help: <step name>': a prepared second worked example on a new surface for when he is stuck (at least one).
 - '## Retry' (after a miss, new surface) and '## Cold' (7 days later): scored, each with 'Score:'; either may
   continue in '## Retry 2', '## Cold 2' ... so it holds enough items to be a fair measure (about 10 marked parts).
+- Lettered options need per-option feedback ('Wrong options:' / 'Feedback if'), no absolute-word lures, and a
+  scored item with options gives part of its marks for the reason. ScaleDojo quotes stay under 15 words; a
+  ScaleDojo strong answer ('Pair:' in the Key) comes only after he wrote his own ('Writes first'), unless the Key
+  says 'Pair use: worked example'. Optional 'outside: <course> <level>' names the lab used after mastery
+  (docs/research/curricula/scaledojo-method-reconciliation.md section 8d).
 - Optional header 'floor: <step>=<min>, ...': a scored step that must reach its minimum for a pass
   (e.g. evaluation: most real failures caught), on top of the mean.
 - Every step body (code included) is at most 2600 characters; any code block has a '**How this ... works'
   block (C48); every step ends '**Your answer.**'.
+- Econ skills (numbers, evidence, reasoning, judgement; docs/research/econ/structures/INTEGRATED-ECON.md):
+  the skill's step list (STEPS) appears among the '## Step:' names in that order (other show/try steps may sit
+  between them); no recall step inside a unit; a numbers 'Build both columns' table has blank column headers
+  (he names the columns). Header 'records: <DB id>, ...' lets numbers come from the econ database: a record
+  with status verified gives the numbers of its sourced, dated, labelled, non-Wikipedia claims; any other record
+  gives only the figures listed for it in facts.md "DB figures re-opened" (source opened, date, codebook label).
 - Numbers come from listed runs or verified facts.md rows (exact quotes of sources allowed; scenario facts on
   a line starting 'given:'); no spelled-out numbers; code blocks appear in listed programs (code skill);
   ```output lines appear in runs; at least one card, number/code cards with a second surface.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -30,16 +42,29 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 ASK = "**Your answer.**"
-SKILLS = ("code", "llm", "production", "evaluation", "design")
+SKILLS = ("code", "llm", "production", "evaluation", "design", "numbers", "evidence", "reasoning", "judgement")
+STEPS = {                                        # econ step lists, INTEGRATED-ECON.md section 1, in order
+    "numbers": ["The story", "Direction and size", "Build both columns", "Check", "Break-even", "What it shows",
+                "Compare", "Close"],
+    "evidence": ["Who wrote it", "Warm-up labels", "Label the batch", "Check", "One odd number", "What's missing", "Close"],
+    "reasoning": ["The situation", "Your call", "Your chain", "Check", "Change one fact", "What it proves", "Close"],
+    "judgement": ["The job", "Read the packet", "Your call", "What could go wrong", "Reveal", "Change one fact", "Pair",
+                  "Close"],
+}
+CODEBOOK = {"OBSERVED", "REPORTED", "RULING", "ESTIMATE", "FORECAST", "ASSUMPTION", "CALCULATED", "INFERENCE",
+            "HYPOTHESIS", "OPINION"}                     # the evidence-label codebook decided 2026-12-13
+DB = Path(os.environ.get("FAIZ_ECON_DB", Path.home() / "Econ & Finance Skill Development/Econ_Commercial_Intelligence_DB"))
+DB_SECTION = "## DB figures re-opened"
 KINDS = ("show", "try", "scored", "close")
 MAX_NEW = 3                                      # new ideas per show step (Rosenshine small steps; his A11)
 MAX_BODY = 2600                                  # characters per message, code included (his B8; eval audit F23)
+UNIT_WORDS = r"(?i)(?:\d[\d,.]*\s*|\b(?:PKR|USD|INR|Rs|US)\s*|\$\s*)(?:thousand|million|billion)\b"   # '903 million', 'PKR million': a unit, not a spelled number
 NUMBER_WORDS = r"\b(eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)\b"
 
 
 def header(text):
     h = dict(re.findall(r"(?m)^(\w[\w ]*):\s*(.*)$", text.split("\n## ", 1)[0]))
-    for k in ("sources", "runs", "code", "scored"):
+    for k in ("sources", "runs", "code", "scored", "records"):
         h[k] = [x.strip() for x in h.get(k, "").split(",") if x.strip()]
     return h
 
@@ -76,8 +101,60 @@ def numbers(text):
 
 
 def facts_numbers():
-    """Numbers from verified rows of facts.md (rows marked 'unverified' do not count)."""
-    return numbers("\n".join(l for l in (HERE / "facts.md").read_text().splitlines() if "unverified" not in l.lower()))
+    """Numbers from verified rows of facts.md (rows marked 'unverified' do not count; DB figures count only per record)."""
+    text = (HERE / "facts.md").read_text().split(DB_SECTION, 1)[0]
+    return numbers("\n".join(l for l in text.splitlines() if "unverified" not in l.lower()))
+
+
+def tier4(s):
+    return bool(re.search(r"wikipedia\.org|youtube\.com|youtu\.be", str(s), flags=re.I))
+
+
+def record_numbers(rid):
+    """(numbers, problem) for one DB record id (INTEGRATED-ECON 7: sourced, dated, labelled, not Tier 4)."""
+    rows, facts = [], (HERE / "facts.md").read_text()
+    for line in (facts.split(DB_SECTION, 1)[1] if DB_SECTION in facts else "").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 7 and cells[0] == rid:            # Record | Figure | Value | Label | Source | As of | Re-opened
+            ok = (cells[3] in CODEBOOK and re.search(r"https?://", cells[4]) and not tier4(cells[4]) and cells[5]
+                  and re.fullmatch(r"\d{4}-\d{2}-\d{2}", cells[6]))
+            if ok:
+                rows.append(line)
+    found = numbers("\n".join(rows))
+    status, rec = None, next(iter([*DB.glob(f"*/{rid}.json"), *DB.glob(f"*/*/{rid}.json")]), None)
+    for f in ([] if rec else DB.glob("*/*.jsonl")):     # one record per line (business models, bridges)
+        rec = next((json.loads(l) for l in f.read_text(errors="ignore").splitlines() if f'"{rid}"' in l[:200]), None)
+        if rec:
+            break
+    rec = rec or next(iter(DB.glob(f"*/*/{rid}.md")), None)
+    if rec is None and not rows:
+        return set(), f"record {rid}: not found in the econ database ({DB}) and no re-opened figures listed in facts.md"
+    if isinstance(rec, Path) and rec.suffix == ".json":
+        rec = json.loads(rec.read_text())
+    if isinstance(rec, dict):
+        status = str(rec.get("status", "")).lower()
+        if status == "verified":
+            def walk(o):
+                if isinstance(o, dict):
+                    url = o.get("source_url") or o.get("url")
+                    if url and not tier4(url) and str(o.get("evidence_label", "")).upper() in CODEBOOK and \
+                            any(k in o for k in ("data_date", "date", "as_of")):
+                        found.update(numbers(json.dumps(o)))
+                    for v in o.values():
+                        walk(v)
+                elif isinstance(o, list):
+                    for v in o:
+                        walk(v)
+            walk(rec)
+    elif isinstance(rec, Path):
+        head = rec.read_text(errors="ignore")[:600]
+        m = re.search(r"(?mi)^\**status\**:?\**\s*(.*)$", head)
+        status = (m.group(1).lower() if m else "")
+        if re.match(r"verified\b", status):
+            found.update(numbers("\n".join(l for l in rec.read_text(errors="ignore").splitlines() if not tier4(l))))
+    if not found:
+        return set(), f"record {rid}: status '{status}' is not verified and no re-opened figure for it is listed in facts.md '{DB_SECTION}'"
+    return found, None
 
 
 def check_numbers(where, text, known, sources_text):
@@ -86,7 +163,7 @@ def check_numbers(where, text, known, sources_text):
     for line in prose.splitlines():
         if re.match(r"\s*(- |> )?(given:|suppose\b)", line, flags=re.I):   # a stated hypothetical, not a fact
             continue
-        if re.search(NUMBER_WORDS, line, flags=re.I):
+        if re.search(NUMBER_WORDS, re.sub(UNIT_WORDS, " ", line), flags=re.I):
             out.append(f"{where}: spelled-out number in '{line.strip()[:60]}' (write it as digits, traced)")
         quoted = " ".join(q for q in re.findall(r'"([^"]{8,})"|“([^”]{8,})”', line) for q in q if q)
         for n in numbers(line):
@@ -117,16 +194,30 @@ def problems(path):
     names = [n for n, _ in order]
     if not order:
         return ["no '## Step:' blocks"]
+    placement = path.parent.name == "placement"         # econ placement set: six first-step items, AI-off, no teaching
+    if placement and (len(order) != 6 or any(k != "scored" for _, k in order)):
+        out.append("a placement set is exactly six scored first-step items (business-numbers.md section 2)")
+    if skill in STEPS and not placement:                 # econ: the skill's own step list, in order
+        got = [n for n in names if n in STEPS[skill]]
+        if got != STEPS[skill]:
+            out.append(f"{skill} steps must include, in this order: {STEPS[skill]}; found {got}")
+        if any(re.match(r"(?i)recall", n) for n in names):
+            out.append("no recall step inside a unit: recall lives in the one shared queue (INTEGRATED-ECON 3.1)")
+        for n, b, k in all_steps:
+            if skill == "numbers" and n == "Build both columns":
+                for hdr in re.findall(r"(?m)^\|(.*)\|[ \t]*\n\|[ \t]*:?-", b):
+                    if any(c.strip() for c in hdr.split("|")[1:]):
+                        out.append("step 'Build both columns': the table's column headers must be blank (he names the two states)")
     for n, k in order:
         if k not in KINDS:
             out.append(f"step '{n}': its Key needs 'Kind: show|try|scored|close' (got {k})")
-    if order[0][1] != "show":
+    if order[0][1] != "show" and not placement:
         out.append(f"the first step must be a show (explain and show before asking); got '{order[0][0]}' ({order[0][1]})")
-    if order[-1][1] != "close":
+    if order[-1][1] != "close" and not placement:
         out.append(f"the last step must be the close; got '{order[-1][0]}'")
     seen = set()
     for n, k in order:
-        if k == "scored" and not {"show", "try"} <= seen:
+        if k == "scored" and not {"show", "try"} <= seen and not placement:
             out.append(f"scored step '{n}' comes before at least one show and one try (I do, we do, then you do)")
         seen.add(k)
     marked = [n for n, k in order if k == "scored"]
@@ -151,19 +242,37 @@ def problems(path):
             blanks = sum(1 for r in rows for c in r.strip().strip("|").split("|") if re.fullmatch(r"\s*(\?|_+)?\s*", c))
             if blanks > 6:
                 out.append(f"try step '{n}' has {blanks} blank table cells, max 6 (fade: the last rows only)")
+        if kind(k) in ("try", "scored") or re.fullmatch(r"(Cold|Retry)( \d+)?", n):   # ScaleDojo method reconciliation 8d
+            opts = re.findall(r"(?m)^\s*(?:[-*]\s*)?\(?[A-D][.)]\s+(.+)$", b)
+            if len(opts) >= 2:
+                if not re.search(r"(?m)^(Wrong options:|Feedback if)", k):
+                    out.append(f"step '{n}' offers lettered options: its Key needs 'Wrong options:' or 'Feedback if' lines (feedback per option)")
+                if (kind(k) == "scored" or not kind(k)) and not re.search(r"(?mi)^Score:.*reason", k):
+                    out.append(f"scored step '{n}' has options: its Score line must give part of the marks for the reason")
+                for o in opts:
+                    lures = re.findall(r"(?i)\b(always|never|every single|guarantees?|no matter|regardless|entirely|at all)\b", o)
+                    if len(lures) >= 2:
+                        out.append(f"step '{n}': option '{o[:40]}' is an absolute-word lure (two or more of always/never/...)")
+            if re.search(r"(?m)^Pair:", k) and not re.search(r"(?m)^Pair use: worked example", k):
+                tag = re.search(r"(?m)^Pair:\s*(.*)$", k).group(1).strip()
+                earlier = [kk for nn, bb, kk in all_steps[:[x[0] for x in all_steps].index(n)]
+                           if kind(kk) in ("try", "scored") and f"Pair: {tag}" in kk and "Writes first" in kk]
+                if "strong answer" in b.lower() and not earlier:
+                    out.append(f"step '{n}' shows a strong answer before he wrote his own (an earlier try/scored step with 'Pair: {tag}' and 'Writes first')")
         i = b.find("**How this")
         if i >= 0 and len(b[i:].replace(ASK, "")) < 200:
             out.append(f"step '{n}': the '**How this ... works' block is too short to read the code line by line")
     for extra in ("Retry", "Cold"):
-        if extra not in [n for n, _, _ in all_steps]:
+        if not placement and extra not in [n for n, _, _ in all_steps]:
             out.append(f"missing '## {extra}' item (new surface, same kind; scored with a 'Score:' line)")
     helps = [n for n, _, _ in all_steps if n.startswith("Help: ")]
-    if not helps:
+    if not helps and not placement:
         out.append("no '## Help: <step name>' block (a prepared second worked example for when he is stuck)")
     for hname in helps:
         if hname[6:] not in names:
             out.append(f"'{hname}' names a step that does not exist")
     measured, sources_text = "", ""
+    sd_text = ""
     for part in ("runs", "sources", "code"):
         for rel in h[part]:
             f = HERE / rel if (HERE / rel).exists() else ROOT / rel
@@ -179,12 +288,19 @@ def problems(path):
                 measured += raw.replace("\\n", "\n").replace("\\t", "\t")   # JSON escapes hid line-start numbers
             elif part == "sources":
                 sources_text += re.sub(r"\s+", " ", f.read_text(errors="ignore"))
+                if "scaledojo" in str(f).lower():
+                    sd_text += re.sub(r"\s+", " ", f.read_text(errors="ignore")).lower()
     programs = ""
     for rel in h["code"]:
         base = HERE / rel
         for f in ([base] if base.is_file() else sorted(base.rglob("*.py")) if base.exists() else []):
             programs += f.read_text(errors="ignore")
     known = numbers(measured) | facts_numbers()
+    for rid in h["records"]:
+        got, err = record_numbers(rid)
+        known |= got
+        if err:
+            out.append(err)
     try:
         from check_lesson_script import glossary
         taught, watch = glossary()
@@ -233,8 +349,19 @@ def problems(path):
                 absent = [l for l in lines if l not in programs]
                 if absent:
                     out.append(f"{where}: code line not in the listed programs: '{absent[0][:50]}'")
+    for q in re.findall(r'"([^"\n]{40,})"|“([^”\n]{40,})”', text):          # licence: ScaleDojo quotes under 15 words
+        q = re.sub(r"\s+", " ", (q[0] or q[1])).strip().lower()
+        if sd_text and len(q.split()) >= 15 and q in sd_text:
+            out.append(f"quote of {len(q.split())} words from ScaleDojo: keep quotes under 15 words or paraphrase ('{q[:40]}')")
+    if h.get("outside"):
+        try:
+            labs = json.loads((ROOT / "private/scaledojo/scaledojo_paid.json").read_text()).get("labs", {})
+            if h["outside"].split()[0].lower() not in json.dumps(labs).lower()[:10**7]:
+                out.append(f"'outside: {h['outside']}' does not name a ScaleDojo lab")
+        except FileNotFoundError:
+            pass
     cs = cards(text)
-    if not cs:
+    if not cs and not placement:
         out.append("no card in '## Cards' ('- Q: ... | A: ...', variants joined by ' || ')")
     for c in cs:
         out += check_numbers("card", c, known, sources_text)

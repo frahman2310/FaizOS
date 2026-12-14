@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-p-fcfms '182935 - 115948' --note 'business numbers week 1-2 / placement'",
+ "expression": "182935 - 115948",
+ "value": 66987,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:09"
+}

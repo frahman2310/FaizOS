@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-01-pktpct 'round((5822269 / 7755) / (5238476 / 7163) * 100 - 100, 1)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round((5822269 / 7755) / (5238476 / 7163) * 100 - 100, 1)",
+ "value": 2.7,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:03"
+}

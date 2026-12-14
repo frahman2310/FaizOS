@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-03-dlog '4372239 - 4104919' --note 'business numbers week 1-2 / placement'",
+ "expression": "4372239 - 4104919",
+ "value": 267320,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:07"
+}

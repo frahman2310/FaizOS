@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-p-dexp '3096 - 3372' --note 'business numbers week 1-2 / placement'",
+ "expression": "3096 - 3372",
+ "value": -276,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:09"
+}

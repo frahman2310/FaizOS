@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-p-ddshare 'round(780 / 3955 * 100, 1)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round(780 / 3955 * 100, 1)",
+ "value": 19.7,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:10"
+}

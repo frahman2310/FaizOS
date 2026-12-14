@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-03-logtpct 'round((4372239 / 9613) / (4104919 / 9290) * 100 - 100, 1)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round((4372239 / 9613) / (4104919 / 9290) * 100 - 100, 1)",
+ "value": 2.9,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:08"
+}

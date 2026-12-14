@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-02-eordwo 'round((780 - 45) / 903, 2)' --note 'business numbers week 1-2 / placement'",
+ "expression": "round((780 - 45) / 903, 2)",
+ "value": 0.81,
+ "note": "business numbers week 1-2 / placement",
+ "made": "2026-12-13T08:46:06"
+}

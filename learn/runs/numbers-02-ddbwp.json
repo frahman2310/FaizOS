@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-02-ddbwp 'round((3955 - 780) / 29683 * 100, 2)' --note 'business numbers week 1-2 / placement; shown as 10.70'",
+ "expression": "round((3955 - 780) / 29683 * 100, 2)",
+ "value": 10.7,
+ "note": "business numbers week 1-2 / placement; shown as 10.70",
+ "made": "2026-12-14T14:54:45"
+}
