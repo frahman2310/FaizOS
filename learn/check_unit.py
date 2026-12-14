@@ -26,7 +26,8 @@ Unit format v3 (docs/research/structures/INTEGRATED.md section 2.3; the six audi
   the skill's step list (STEPS) appears among the '## Step:' names in that order (other show/try steps may sit
   between them); no recall step inside a unit; a numbers 'Build both columns' table has blank column headers
   (he names the columns). Header 'records: <DB id>, ...' lets numbers come from the econ database: a record
-  with status verified gives the numbers of its sourced, dated, labelled, non-Wikipedia claims; any other record
+  with status verified gives the numbers of its sourced, dated, labelled, non-Wikipedia claims (a case or failure
+  record also those of its own .md, .A.md and .B.md files, Wikipedia lines excluded); any other record
   gives only the figures listed for it in facts.md "DB figures re-opened" (source opened, date, codebook label).
 - Numbers come from listed runs or verified facts.md rows (exact quotes of sources allowed; scenario facts on
   a line starting 'given:'); no spelled-out numbers; code blocks appear in listed programs (code skill);
@@ -129,7 +130,9 @@ def record_numbers(rid):
     rec = rec or next(iter(DB.glob(f"*/*/{rid}.md")), None)
     if rec is None and not rows:
         return set(), f"record {rid}: not found in the econ database ({DB}) and no re-opened figures listed in facts.md"
+    sib = []                                             # a verified record's own .md, .A.md, .B.md (cases, failures)
     if isinstance(rec, Path) and rec.suffix == ".json":
+        sib = [rec.with_name(f"{rid}{x}.md") for x in ("", ".A", ".B")]
         rec = json.loads(rec.read_text())
     if isinstance(rec, dict):
         status = str(rec.get("status", "")).lower()
@@ -146,6 +149,8 @@ def record_numbers(rid):
                     for v in o:
                         walk(v)
             walk(rec)
+            for f in (f for f in sib if f.exists()):
+                found.update(numbers("\n".join(l for l in f.read_text(errors="ignore").splitlines() if not tier4(l))))
     elif isinstance(rec, Path):
         head = rec.read_text(errors="ignore")[:600]
         m = re.search(r"(?mi)^\**status\**:?\**\s*(.*)$", head)
