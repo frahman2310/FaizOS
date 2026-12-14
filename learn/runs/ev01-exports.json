@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev01-exports 'round(22.7 - 24.7, 1)' --note 'reading evidence week 5'",
+ "expression": "round(22.7 - 24.7, 1)",
+ "value": -2.0,
+ "note": "reading evidence week 5",
+ "made": "2026-12-14T19:41:31"
+}

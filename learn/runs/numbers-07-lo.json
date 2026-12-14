@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-07-lo 'round(20158 * 1.015, 1)' --note 'business numbers week 6'",
+ "expression": "round(20158 * 1.015, 1)",
+ "value": 20460.4,
+ "note": "business numbers week 6",
+ "made": "2026-12-14T19:41:47"
+}

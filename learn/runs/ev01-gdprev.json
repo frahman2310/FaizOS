@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev01-gdprev 'round(3.18 - 2.68, 2)' --note 'reading evidence week 5'",
+ "expression": "round(3.18 - 2.68, 2)",
+ "value": 0.5,
+ "note": "reading evidence week 5",
+ "made": "2026-12-14T19:41:31"
+}

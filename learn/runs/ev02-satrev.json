@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev02-satrev 'round(2700 - 2112)' --note 'reading evidence week 6'",
+ "expression": "round(2700 - 2112)",
+ "value": 588,
+ "note": "reading evidence week 6",
+ "made": "2026-12-14T19:41:31"
+}

@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-07-wdrev 'round(244786 - 221346)' --note 'business numbers week 6'",
+ "expression": "round(244786 - 221346)",
+ "value": 23440,
+ "note": "business numbers week 6",
+ "made": "2026-12-14T19:41:48"
+}

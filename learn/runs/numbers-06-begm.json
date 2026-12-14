@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-06-begm 'round(((11.252 + 60.715) - 41.319) / 120.278 * 100, 1)' --note 'business numbers week 5'",
+ "expression": "round(((11.252 + 60.715) - 41.319) / 120.278 * 100, 1)",
+ "value": 25.5,
+ "note": "business numbers week 5",
+ "made": "2026-12-14T19:41:47"
+}

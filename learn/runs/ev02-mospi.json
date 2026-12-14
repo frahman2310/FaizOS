@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev02-mospi 'round(6.5 - 9.2, 1)' --note 'reading evidence week 6'",
+ "expression": "round(6.5 - 9.2, 1)",
+ "value": -2.7,
+ "note": "reading evidence week 6",
+ "made": "2026-12-14T19:41:31"
+}

@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev01-keshare 'round(50013 / 76033 * 100, 1)' --note 'reading evidence week 5'",
+ "expression": "round(50013 / 76033 * 100, 1)",
+ "value": 65.8,
+ "note": "reading evidence week 5",
+ "made": "2026-12-14T19:41:31"
+}

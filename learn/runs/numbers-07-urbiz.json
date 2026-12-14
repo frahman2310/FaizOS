@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-07-urbiz 'round(11959 * 1.19 - 11959, 1)' --note 'business numbers week 6, audit fixes'",
+ "expression": "round(11959 * 1.19 - 11959, 1)",
+ "value": 2272.2,
+ "note": "business numbers week 6, audit fixes",
+ "made": "2026-12-15T00:32:17"
+}

@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-06-ldgp '51170523 - 42684684' --note 'business numbers week 5'",
+ "expression": "51170523 - 42684684",
+ "value": 8485839,
+ "note": "business numbers week 5",
+ "made": "2026-12-14T19:49:16"
+}

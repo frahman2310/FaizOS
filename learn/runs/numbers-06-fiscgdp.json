@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-06-fiscgdp 'round(2.6 - 0.7, 1)' --note 'business numbers week 5'",
+ "expression": "round(2.6 - 0.7, 1)",
+ "value": 1.9,
+ "note": "business numbers week 5",
+ "made": "2026-12-14T19:41:47"
+}

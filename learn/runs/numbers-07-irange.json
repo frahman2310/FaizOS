@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-07-irange 'round(19277 * 0.0005, 1)' --note 'business numbers week 6, audit fixes'",
+ "expression": "round(19277 * 0.0005, 1)",
+ "value": 9.6,
+ "note": "business numbers week 6, audit fixes",
+ "made": "2026-12-15T00:32:17"
+}

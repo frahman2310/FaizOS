@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev02-studyiq 'round(134 - 126)' --note 'reading evidence week 6'",
+ "expression": "round(134 - 126)",
+ "value": 8,
+ "note": "reading evidence week 6",
+ "made": "2026-12-14T19:41:32"
+}

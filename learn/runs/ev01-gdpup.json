@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev01-gdpup 'round(3.70 - 3.18, 2)' --note 'reading evidence week 5'",
+ "expression": "round(3.70 - 3.18, 2)",
+ "value": 0.52,
+ "note": "reading evidence week 5",
+ "made": "2026-12-14T19:41:31"
+}

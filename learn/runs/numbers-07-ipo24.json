@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-07-ipo24 'round(8645 / 77.5, 2)' --note 'business numbers week 6'",
+ "expression": "round(8645 / 77.5, 2)",
+ "value": 111.55,
+ "note": "business numbers week 6",
+ "made": "2026-12-14T19:41:48"
+}

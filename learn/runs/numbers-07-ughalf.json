@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-07-ughalf 'round(162773 * 0.005)' --note 'business numbers week 6, audit fixes'",
+ "expression": "round(162773 * 0.005)",
+ "value": 814,
+ "note": "business numbers week 6, audit fixes",
+ "made": "2026-12-15T00:32:17"
+}

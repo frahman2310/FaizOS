@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev02-icici 'round(90.3 - 97.3, 1)' --note 'reading evidence week 6, audit fixes'",
+ "expression": "round(90.3 - 97.3, 1)",
+ "value": -7.0,
+ "note": "reading evidence week 6, audit fixes",
+ "made": "2026-12-15T00:32:17"
+}

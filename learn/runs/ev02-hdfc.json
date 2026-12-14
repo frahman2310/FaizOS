@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev02-hdfc 'round(19059.72 - 18155.21, 2)' --note 'reading evidence week 6'",
+ "expression": "round(19059.72 - 18155.21, 2)",
+ "value": 904.51,
+ "note": "reading evidence week 6",
+ "made": "2026-12-14T19:41:31"
+}

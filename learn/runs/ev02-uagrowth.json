@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev02-uagrowth 'round((1200 - 45) / 938 * 100 - 100, 1)' --note 'reading evidence week 6'",
+ "expression": "round((1200 - 45) / 938 * 100 - 100, 1)",
+ "value": 23.1,
+ "note": "reading evidence week 6",
+ "made": "2026-12-14T19:41:31"
+}

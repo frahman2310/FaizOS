@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-07-ivol 'round((89.5 - 77.5) * 8645 / 77.5, 1)' --note 'business numbers week 6'",
+ "expression": "round((89.5 - 77.5) * 8645 / 77.5, 1)",
+ "value": 1338.6,
+ "note": "business numbers week 6",
+ "made": "2026-12-14T19:41:48"
+}

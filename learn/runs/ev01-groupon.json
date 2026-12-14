@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev01-groupon 'round(713.4 - 312.9, 1)' --note 'reading evidence week 5'",
+ "expression": "round(713.4 - 312.9, 1)",
+ "value": 400.5,
+ "note": "reading evidence week 5",
+ "made": "2026-12-14T19:41:31"
+}

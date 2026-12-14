@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-07-cut 'round(3.5 - 3.0, 1)' --note 'business numbers week 6'",
+ "expression": "round(3.5 - 3.0, 1)",
+ "value": 0.5,
+ "note": "business numbers week 6",
+ "made": "2026-12-14T19:50:39"
+}

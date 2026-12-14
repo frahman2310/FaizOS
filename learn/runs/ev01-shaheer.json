@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py ev01-shaheer 'round(81.541 - 17.158, 3)' --note 'reading evidence week 5'",
+ "expression": "round(81.541 - 17.158, 3)",
+ "value": 64.383,
+ "note": "reading evidence week 5",
+ "made": "2026-12-14T19:41:31"
+}
