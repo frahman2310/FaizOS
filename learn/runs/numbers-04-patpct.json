@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-04-patpct 'round((46629367 / 33092162 - 1) * 100, 1)' --note 'business numbers week 3'",
+ "expression": "round((46629367 / 33092162 - 1) * 100, 1)",
+ "value": 40.9,
+ "note": "business numbers week 3",
+ "made": "2026-12-14T15:05:36"
+}

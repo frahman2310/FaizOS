@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-04-fcfpct 'round(((27194744 - 15941000) / (27572567 - 7569803) - 1) * 100, 1)' --note 'business numbers week 3'",
+ "expression": "round(((27194744 - 15941000) / (27572567 - 7569803) - 1) * 100, 1)",
+ "value": -43.7,
+ "note": "business numbers week 3",
+ "made": "2026-12-14T15:05:36"
+}

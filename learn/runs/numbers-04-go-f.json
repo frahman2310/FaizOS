@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-04-go-f 'round((164713 - 91447) / 164713 * 100, 1)' --note 'business numbers week 3'",
+ "expression": "round((164713 - 91447) / 164713 * 100, 1)",
+ "value": 44.5,
+ "note": "business numbers week 3",
+ "made": "2026-12-14T15:05:37"
+}

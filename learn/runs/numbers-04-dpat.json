@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-04-dpat '46629367 - 33092162' --note 'business numbers week 3'",
+ "expression": "46629367 - 33092162",
+ "value": 13537205,
+ "note": "business numbers week 3",
+ "made": "2026-12-14T15:05:36"
+}

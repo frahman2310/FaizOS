@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-05-net '-3217410 + 9252441' --note 'business numbers week 4'",
+ "expression": "-3217410 + 9252441",
+ "value": 6035031,
+ "note": "business numbers week 4",
+ "made": "2026-12-14T15:13:55"
+}

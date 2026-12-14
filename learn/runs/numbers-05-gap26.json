@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-05-gap26 '190911972 - 192861184' --note 'business numbers week 4'",
+ "expression": "190911972 - 192861184",
+ "value": -1949212,
+ "note": "business numbers week 4",
+ "made": "2026-12-14T15:09:00"
+}

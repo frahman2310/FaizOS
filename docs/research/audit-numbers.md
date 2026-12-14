@@ -75,3 +75,59 @@ Re-run: `check_unit.py` passes all 6 files; `selftest.py` reports "all attacks c
 Noted, not changed: Lucky's volume table shows the tonnes change as 324 (from unrounded tonnes). The unit's 323 comes from the rounded rows, and both should be marked right.
 
 Re-run: `check_unit.py` passes all 6 files; `selftest.py` reports "all attacks caught".
+
+---
+
+# Audit 2: units 04-05
+
+Written 2026-12-14. Same standards. Both files pass `check_unit.py`; every figure in them is in facts.md. All
+arithmetic recomputed in python and reproduces (04: capex 7,569,803 / 15,941,000, FCF 20,002,764 / 11,253,744,
+-43.7%, +40.9%, 83.3% / 58.3%, Microsoft 66,987 / 54,582, Alphabet 73,266 / 48,313 / 34.1%; 05: asset subtotals
+-511,704 / 3,988,115, cash generated 33,808,781 / 54,423,114, 60.5%, 101.4% / 99.0%, 105.4% / 92.0%).
+
+**Counts: 0 blockers, 4 major, 6 minor (10 findings).**
+
+| # | Unit | Step | Severity | Problem | Evidence | Fix |
+|---|---|---|---|---|---|---|
+| 21 | numbers-05 | Compare | major | Teaching text is false: "Taken over the two years together, the swings largely cancel." -3,217,410 + 9,252,441 = +6,035,031, a net release of 65% of FY2026's. The Key itself says the sum "is still a release". The learner who reads his own two-year sum will see the unit contradict him. | python | Say the swing reverses in part, or drop the sentence. |
+| 22 | numbers-05 | Help, Retry | major | Help teaches a different thing (direct-method collections against billing, gross of sales tax) than the one the stuck step needs (the working capital total). Retry then says "Use the Help table", so it re-reads figures already shown and the working: no new surface, nothing transfers. | Unit 05 Help, Retry | Help on another company's working capital lines in the same layout; Retry on a new set of lines. |
+| 23 | numbers-05 | Cold Q2 | major | Direction call has two right answers. Payments to suppliers fell 7.7bn while cost of sales rose 3.5bn. Payables (swing 7,970,032) is the key's answer, but stores and spares (swing 11,568,823; Lucky consumed stock instead of buying) is equally consistent, and the Key accepts only payables. The prompt also hands him the pattern ("cost of sales rose while payments fell"). | python; Cold Key | Ask him to rank the lines that fit, or accept both and drop the pattern statement. |
+| 24 | numbers-04 | Check Q2 | major | The prompt gives the answer: it prints the financing line "long term financing repaid 4,192,581 and 2,245,952", which equals the gaps he has just computed. Q2 then asks him to guess which line it is. Compare repeats it. | Unit 04 Check text and Key | Give Lucky's FCF figures only and ask what the gap equals; show the financing section after he answers. |
+| 25 | numbers-04 | Compare | minor | Two new ideas in one part (a company's own FCF definition, and cash conversion). The same slip as finding 11 (unit 01 Compare). | Unit 04 Compare, New line | Cash conversion on a card or in unit 05. |
+| 26 | 04, 05 | Build | minor | Not fully applied: finding 2 (he names every row). 04: "so that the last row you work out is free cash flow". 05: "so that you can read off the total working capital effect and cash generated ... the last column splits the change", which names two rows and the split. 05's empty grid has 4 body rows but the key needs 5. | Unit 04, 05 Build | Say only "Build a table from the lines in The story." Match the grid to the key. |
+| 27 | numbers-05 | Story | minor | Too many new things: working capital, trade debts, payables, the sign convention and the split question. The Story gives the sign rule, so Direction Q2 only applies it. "Profit before working capital changes" is called "earning more", but it includes non-cash add-backs (e.g. the 2,017,556 provision). | Unit 05 Story, Key | Split the sign rule into Direction; call the line "profit before working capital changes" throughout. |
+| 28 | numbers-05 | Break-even Q3, Compare | minor | The obsolescence provision (2,017,556) is injected into Q3 and not used in the answer, and Compare says a fall in an asset "can be a write-down". No run or facts row shows whether the stores movement of 6,265,514 includes it (an add-back plus a balance fall could double count). Unverified claim. | Unit 05 Q3, Compare | Remove it, or open the note and add a fact row. |
+| 29 | numbers-05 | Check | minor | Prompt prints the subtotals and cash generated, so he can copy rather than test his own cell. Fixes 4 applies, but the printed figures are the same ones the Key marks right. | Unit 05 Check | Print only one of the two, ask for the other. |
+| 30 | numbers-04 | Help, Retry, Cold | minor | Three steps on one skill (share pay) with three other companies' figures, while the unit's Lucky skill (debt repaid, capital spending definition) is never re-tested. Retry Q4 states as fact that share pay is "a real cost added back as if free", which is a view, not a reading from the table. | Unit 04 Retry Key | Cold on Lucky-type lines; mark Q4 as one analyst view. |
+
+## Were the earlier lessons applied?
+
+| Earlier fix | 04 | 05 |
+|---|---|---|
+| 2 He names rows (no row named) | Partly (#26) | Not (#26) |
+| 3 No base handed over | Applied (base is per Lucky line) | Applied |
+| 4 Check against company's own figures, no identity stated | Applied; but Q2 leaks (#24) | Applied; printed answers (#29) |
+| 5, 6 No "price alone", price and mix | Not relevant | Not relevant |
+| 7 Like with like, state the definition layer | Applied (Compare on FCF definitions) | Applied (unconsolidated stated) |
+| 8 Lever question has one defensible answer | Applied (taxes +21.7bn is largest by python) | Applied (stores swing 11.6bn vs payables 8.0bn) |
+| 9 Help shows no Cold answer; Cold on new surface | Applied | Not (#22) |
+| 10 Help shares no rows with Build | Applied | Applied; but off-skill (#22) |
+| 11 One new idea per part | Not (#25) | Not (#27) |
+| 12 Cost, not use | Applied | Applied |
+| 15 One rounding rule | Applied (one decimal, header rule) | Applied |
+| 16 Basis stated | Applied (unconsolidated) | Applied |
+
+## Fixes applied (audit 2, 2026-12-14)
+
+| # | What changed |
+|---|---|
+| 21 | 05 Compare no longer says the swings "largely cancel". It now says FY2026's release more than reversed FY2025's absorption, a net release of +6,035,031 over the two years (saved run), part of which may reverse. |
+| 22 | 05 Help is now the FY2025 working-capital column worked line by line, with printed signs read as cash effects; he then builds FY2026. 05 Retry no longer points to the Help table: it gives its own collections-against-billing figures. |
+| 23 | 05 Cold Q2 no longer states the pattern. It asks for the two note 36 lines that explain the gap; stores and spares (fell 6,265,514) and payables (rose 5,264,326) are both needed, with half credit for one. Stores was added to the Cold prompt. |
+| 24 | 04 Check Q2 no longer prints the financing line. It asks what kind of payment would be subtracted, and the Key shows him the financing line only after he answers. |
+| 25 | 04 Compare now teaches only the company's own FCF definition; cash conversion stays on a card, worded as a plain ratio. |
+| 26 | 04 and 05 Build steps say only "Build a table from the lines in The story."; 05's empty grid now has 5 body rows, matching the key. |
+| 27 | Partly fixed: the sign rule moved from the 05 Story to Direction and size, so the Story adds one idea. "Earning more" became "profit before working capital changes" in the Story question; the same phrase in the Compare text was not changed. |
+| 28-30 | Not changed (minors, skipped for budget). |
+
+Re-run: `check_unit.py` passes all 8 files; `selftest.py` reports "all attacks caught".

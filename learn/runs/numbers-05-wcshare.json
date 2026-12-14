@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-05-wcshare 'round(((3988115 + 5264326) - (-511704 + -2705706)) / (54423114 - 33808781) * 100, 1)' --note 'business numbers week 4'",
+ "expression": "round(((3988115 + 5264326) - (-511704 + -2705706)) / (54423114 - 33808781) * 100, 1)",
+ "value": 60.5,
+ "note": "business numbers week 4",
+ "made": "2026-12-14T15:09:00"
+}

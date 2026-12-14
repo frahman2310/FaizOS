@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-05-pay26 'round(78548774 / 85356494 * 100, 1)' --note 'business numbers week 4'",
+ "expression": "round(78548774 / 85356494 * 100, 1)",
+ "value": 92.0,
+ "note": "business numbers week 4",
+ "made": "2026-12-14T15:09:01"
+}

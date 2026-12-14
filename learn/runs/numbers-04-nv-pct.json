@@ -1,0 +1,8 @@
+{
+ "kind": "calc",
+ "command": "python3 calc.py numbers-04-nv-pct 'round(6386 / (102718 - 6042) * 100, 1)' --note 'business numbers week 3'",
+ "expression": "round(6386 / (102718 - 6042) * 100, 1)",
+ "value": 6.6,
+ "note": "business numbers week 3",
+ "made": "2026-12-14T15:05:38"
+}
