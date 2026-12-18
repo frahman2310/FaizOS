@@ -238,8 +238,8 @@ For each: (a) label; (b) lean: better, worse or fair, and why; (c) proves, with 
 
 ### Key
 Kind: scored
-Score: 9 parts, each 1. (1) OBSERVED; fair; before 28,031, after 30,319, difference +2,288 US$ million; nine months, formal channels only (part may be money moving from informal to formal channels). (2) OBSERVED; fair (it gives the split); proves total reserves; only the SBP's US$17.1 billion is the state's to use; the banks' US$5.5 billion belongs to banks. (3) REPORTED; better (reads cheaper than most buyers could pay): the small print limits the price to a short window; proves the price was announced, not the car's price afterwards. Expert addition after marking: the window lasted under 24 hours and the price then rose by PKR 200,000 to PKR 5,099,000 (CCP order of 15 April 2025, fine PKR 25,000,000).
-Worked answer: 1 OBSERVED, fair, 28,031 to 30,319, +2,288. 2 OBSERVED, fair, SBP 17.1 of 22.6. 3 REPORTED, better, the small print limits it.
+Score: 9 parts, each 1. (1) OBSERVED; fair; before 28,031, after 30,319, difference +2,288 US$ million; nine months, formal channels only (part may be money moving from informal to formal channels). (2) OBSERVED (SBP's reserve statistics, reported in the Survey); REPORTED is also accepted when he gives the reason "SBP reports its own holdings" (SBP speaking about itself); fair (it gives the split); proves total reserves; only the SBP's US$17.1 billion is the state's to use; the banks' US$5.5 billion belongs to banks. (3) REPORTED; better (reads cheaper than most buyers could pay): the small print limits the price to a short window; proves the price was announced, not the car's price afterwards. Expert addition after marking: the window lasted under 24 hours and the price then rose by PKR 200,000 to PKR 5,099,000 (CCP order of 15 April 2025, fine PKR 25,000,000).
+Worked answer: 1 OBSERVED, fair, 28,031 to 30,319, +2,288. 2 OBSERVED (or REPORTED: SBP about its own holdings), fair, SBP 17.1 of 22.6. 3 REPORTED, better, the small print limits it.
 
 ## Cold
 

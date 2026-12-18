@@ -134,3 +134,10 @@ Scope: only what changed. `check_unit.py` on all units and `selftest.py`: all PA
 **Uber reuse ruling: no contamination of the Retry or the Cold.** Unit numbers-02 showed only Q4 2025 segment gross bookings, revenue and adjusted EBITDA (Mobility, Delivery), never total revenue, annual gross bookings, growth rates or currency. The skills differ (cost layer per order dollar against a currency split), and nothing in 02's feedback gives an answer to either item. The cost is familiarity with the company and release, so the Cold does not meet "another company"; acceptable, but a different company is better if a facts row can be opened.
 
 **Verdict: PASS.** No new blockers or majors; 3 new minors (N1 to N3). Open from before: 21, 27 and the SECP/SEBI order re-opens.
+
+## Closed 2026-12-18
+
+- N2: evidence-01 Retry item 2 key accepts REPORTED for SBP reserves when he gives the reason "SBP reports its own holdings" (OBSERVED stays the main answer; worked answer notes both).
+- N3: numbers-07 Cold part 3 now asks only which growth figure looks better; "which would you set guidance against" is a follow-up sent after he writes the lean. N1 was already done (title "Uber's year").
+- Re-opened 2026-12-18: Economic Survey 2025-26 Highlights PDF (finance.gov.pk). Matches: GDP 3.70 / 3.18, current account surplus US$72 million against US$1.7 billion (July-March FY2026), reserves US$22.6 billion with SBP 17.1 and banks 5.5, and the sentences quoted in evidence-01 (finding 21 closed). facts EVID-057 and EVID-085 re-opened dates set to 2026-12-18. EVID-029 date not changed: FY2024 2.62 is not in Highlights (3.70 and 3.18 match).
+- Not re-opened (blocked): PIA statements (dps.psx.com.pk, HTTP 403; taxation 902,088 and net loss 61,617,444 still unverified, finding 27); SECP orders Crescent Jute, Al Shaheer, Crescent Star (secp.gov.pk, HTTP 403); SEBI orders Milestone/Rehvar, Zee, IndusInd, Rajesh Exports (sebi.gov.in, host unreachable). No workaround tried. Item-bank dates unchanged.

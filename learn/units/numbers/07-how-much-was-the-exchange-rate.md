@@ -215,7 +215,9 @@ The same release gives gross bookings (the total value of rides, deliveries and 
 
 1. Build both columns, with 2025 at 2024's exchange rates.
 2. Split the change into the business part and the currency part, adding back to the whole.
-3. Did exchange rates add or take away? Which growth figure makes the business look **better**, and which would you set guidance against?
+3. Did exchange rates add or take away? Which growth figure makes the business look **better**?
+
+Follow-up, sent only after he has written the lean for part 3: which would you set guidance against, and why?
 
 **Your answer.**
 
